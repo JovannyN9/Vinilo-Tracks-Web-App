@@ -1,4 +1,16 @@
 {
+ "/img/ComoLimpiaryGuardarVinyl.jpeg": {
+  "w": 399,
+  "h": 501,
+  "v": []
+ },
+ "/img/LittlleJesus10DiscosDeRock.jpeg": {
+  "w": 739,
+  "h": 415,
+  "v": [
+   480
+  ]
+ },
  "/img/capsula-0.jpg": {
   "w": 559,
   "h": 1244,
@@ -6,7 +18,17 @@
    480
   ]
  },
+ "/img/capsula-0.webp": {
+  "w": 377,
+  "h": 840,
+  "v": []
+ },
  "/img/capsula-1.jpg": {
+  "w": 259,
+  "h": 576,
+  "v": []
+ },
+ "/img/capsula-1.webp": {
   "w": 259,
   "h": 576,
   "v": []
@@ -18,7 +40,17 @@
    480
   ]
  },
+ "/img/capsula-2.webp": {
+  "w": 377,
+  "h": 840,
+  "v": []
+ },
  "/img/capsula-3.jpg": {
+  "w": 231,
+  "h": 515,
+  "v": []
+ },
+ "/img/capsula-3.webp": {
   "w": 231,
   "h": 515,
   "v": []
@@ -28,12 +60,22 @@
   "h": 900,
   "v": []
  },
+ "/img/capsula-4.webp": {
+  "w": 378,
+  "h": 840,
+  "v": []
+ },
  "/img/cover-artaud.jpg": {
   "w": 895,
   "h": 795,
   "v": [
    480
   ]
+ },
+ "/img/cover-artaud.webp": {
+  "w": 480,
+  "h": 426,
+  "v": []
  },
  "/img/cover-austin.jpg": {
   "w": 600,
@@ -42,9 +84,40 @@
    480
   ]
  },
+ "/img/cover-austin.webp": {
+  "w": 480,
+  "h": 477,
+  "v": []
+ },
+ "/img/cover-cafetacvba-re.jpg": {
+  "w": 1000,
+  "h": 1000,
+  "v": [
+   480
+  ]
+ },
+ "/img/cover-caifanes-el-silencio.jpg": {
+  "w": 1000,
+  "h": 1000,
+  "v": [
+   480
+  ]
+ },
  "/img/cover-enjambre.jpg": {
   "w": 600,
   "h": 600,
+  "v": [
+   480
+  ]
+ },
+ "/img/cover-enjambre.webp": {
+  "w": 480,
+  "h": 480,
+  "v": []
+ },
+ "/img/cover-losbunkers-vida-de-perros.jpg": {
+  "w": 1000,
+  "h": 1000,
   "v": [
    480
   ]
@@ -57,6 +130,11 @@
    960
   ]
  },
+ "/img/cover-odisseo.webp": {
+  "w": 480,
+  "h": 480,
+  "v": []
+ },
  "/img/cover-porter.jpg": {
   "w": 599,
   "h": 597,
@@ -64,9 +142,33 @@
    480
   ]
  },
+ "/img/cover-porter.webp": {
+  "w": 480,
+  "h": 478,
+  "v": []
+ },
  "/img/cover-sgtp.jpg": {
   "w": 600,
   "h": 600,
+  "v": [
+   480
+  ]
+ },
+ "/img/cover-sgtp.webp": {
+  "w": 480,
+  "h": 480,
+  "v": []
+ },
+ "/img/cover-soda-cancion-animal.jpg": {
+  "w": 1000,
+  "h": 1000,
+  "v": [
+   480
+  ]
+ },
+ "/img/cover-vetusta-mapas.jpg": {
+  "w": 1000,
+  "h": 1000,
   "v": [
    480
   ]
@@ -80,7 +182,22 @@
    1600
   ]
  },
+ "/img/foto-banda-luz.webp": {
+  "w": 1400,
+  "h": 850,
+  "v": [
+   480,
+   960
+  ]
+ },
  "/img/foto-duo.jpg": {
+  "w": 900,
+  "h": 900,
+  "v": [
+   480
+  ]
+ },
+ "/img/foto-duo.webp": {
   "w": 900,
   "h": 900,
   "v": [
@@ -103,7 +220,22 @@
    480
   ]
  },
+ "/img/foto-odisseo.webp": {
+  "w": 1400,
+  "h": 935,
+  "v": [
+   480,
+   960
+  ]
+ },
  "/img/foto-pescado.jpg": {
+  "w": 720,
+  "h": 515,
+  "v": [
+   480
+  ]
+ },
+ "/img/foto-pescado.webp": {
   "w": 720,
   "h": 515,
   "v": [
@@ -117,6 +249,41 @@
    480
   ]
  },
+ "/img/foto-terracota.webp": {
+  "w": 1024,
+  "h": 576,
+  "v": [
+   480
+  ]
+ },
+ "/img/icon-180.png": {
+  "w": 180,
+  "h": 180,
+  "v": []
+ },
+ "/img/icon-192.png": {
+  "w": 192,
+  "h": 192,
+  "v": []
+ },
+ "/img/icon-48.png": {
+  "w": 48,
+  "h": 48,
+  "v": []
+ },
+ "/img/icon-512.png": {
+  "w": 512,
+  "h": 512,
+  "v": []
+ },
+ "/img/nota-bocinas-tornamesa.jpg": {
+  "w": 1600,
+  "h": 1000,
+  "v": [
+   480,
+   960
+  ]
+ },
  "/img/nota-coleccion.jpg": {
   "w": 399,
   "h": 501,
@@ -127,6 +294,46 @@
   "h": 447,
   "v": []
  },
+ "/img/nota-original-pirata.jpg": {
+  "w": 1600,
+  "h": 1000,
+  "v": [
+   480,
+   960
+  ]
+ },
+ "/img/nota-tornamesas-entusiastas.jpg": {
+  "w": 1600,
+  "h": 1000,
+  "v": [
+   480,
+   960
+  ]
+ },
+ "/img/nota-tornamesas-principiantes.jpg": {
+  "w": 1600,
+  "h": 1000,
+  "v": [
+   480,
+   960
+  ]
+ },
+ "/img/nota-tornamesas-profesionales.jpg": {
+  "w": 1600,
+  "h": 1000,
+  "v": [
+   480,
+   960
+  ]
+ },
+ "/img/og-vinilotracks.jpg": {
+  "w": 1200,
+  "h": 630,
+  "v": [
+   480,
+   960
+  ]
+ },
  "/img/singer.png": {
   "w": 2500,
   "h": 2226,
@@ -134,6 +341,21 @@
    480,
    960,
    1600
+  ]
+ },
+ "/img/singer.webp": {
+  "w": 900,
+  "h": 801,
+  "v": [
+   480
+  ]
+ },
+ "/img/tormentas-inesperadas.jpeg": {
+  "w": 1080,
+  "h": 1080,
+  "v": [
+   480,
+   960
   ]
  }
 }
