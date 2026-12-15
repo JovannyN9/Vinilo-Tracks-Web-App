@@ -90,18 +90,16 @@
   "v": []
  },
  "/img/cover-cafetacvba-re.jpg": {
-  "w": 1000,
-  "h": 1000,
+  "w": 640,
+  "h": 640,
   "v": [
    480
   ]
  },
  "/img/cover-caifanes-el-silencio.jpg": {
-  "w": 1000,
-  "h": 1000,
-  "v": [
-   480
-  ]
+  "w": 500,
+  "h": 500,
+  "v": []
  },
  "/img/cover-enjambre.jpg": {
   "w": 600,
@@ -116,11 +114,9 @@
   "v": []
  },
  "/img/cover-losbunkers-vida-de-perros.jpg": {
-  "w": 1000,
-  "h": 1000,
-  "v": [
-   480
-  ]
+  "w": 447,
+  "h": 447,
+  "v": []
  },
  "/img/cover-odisseo.jpg": {
   "w": 1282,
@@ -160,18 +156,14 @@
   "v": []
  },
  "/img/cover-soda-cancion-animal.jpg": {
-  "w": 1000,
-  "h": 1000,
-  "v": [
-   480
-  ]
+  "w": 500,
+  "h": 500,
+  "v": []
  },
  "/img/cover-vetusta-mapas.jpg": {
-  "w": 1000,
-  "h": 1000,
-  "v": [
-   480
-  ]
+  "w": 447,
+  "h": 447,
+  "v": []
  },
  "/img/foto-banda-luz.jpg": {
   "w": 2048,
@@ -277,11 +269,10 @@
   "v": []
  },
  "/img/nota-bocinas-tornamesa.jpg": {
-  "w": 1600,
+  "w": 1000,
   "h": 1000,
   "v": [
-   480,
-   960
+   480
   ]
  },
  "/img/nota-coleccion.jpg": {
@@ -295,35 +286,31 @@
   "v": []
  },
  "/img/nota-original-pirata.jpg": {
-  "w": 1600,
-  "h": 1000,
+  "w": 640,
+  "h": 480,
   "v": [
-   480,
-   960
+   480
   ]
  },
  "/img/nota-tornamesas-entusiastas.jpg": {
-  "w": 1600,
-  "h": 1000,
+  "w": 626,
+  "h": 417,
   "v": [
-   480,
-   960
+   480
   ]
  },
  "/img/nota-tornamesas-principiantes.jpg": {
-  "w": 1600,
-  "h": 1000,
+  "w": 554,
+  "h": 554,
   "v": [
-   480,
-   960
+   480
   ]
  },
  "/img/nota-tornamesas-profesionales.jpg": {
-  "w": 1600,
-  "h": 1000,
+  "w": 576,
+  "h": 384,
   "v": [
-   480,
-   960
+   480
   ]
  },
  "/img/og-vinilotracks.jpg": {
