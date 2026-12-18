@@ -33,7 +33,8 @@
           <li><a href="/"${activo("/")}>Home</a></li>
           <li><a href="/resenas"${activo("/resenas")}>${t("Reseñas", "Reviews")}</a></li>
           <li><a href="/noticias"${activo("/noticias")}>Blog &amp; ${t("Noticias", "News")}</a></li>
-          <li><a href="/identificar"${activo("/identificar")} class="nav-tool">${t("Identificador", "Identifier")}<span class="nav-new">${t("Nuevo", "New")}</span></a></li>
+          <li><a href="/identificar"${activo("/identificar")} class="nav-tool">${t("Identificador", "Identifier")}</a></li>
+          <li><a href="/acordes"${activo("/acordes")} class="nav-tool">${t("Acordes", "Chords")}<span class="nav-new">${t("Nuevo", "New")}</span></a></li>
           <li><a href="/about"${activo("/about")}>About Tracks</a></li>
           <li class="lang-menu"><a href="${esc(VT.urlEnIdioma(otroIdioma))}" data-idioma="${otroIdioma}" hreflang="${otroIdioma}" lang="${otroIdioma}">${otroIdioma === "en" ? "English version" : "Versión en español"}</a></li>
         </ul></nav>
@@ -133,9 +134,9 @@
         <p class="big" aria-hidden="true" translate="no">Vinilo Tracks</p>
         <div class="fcols">
           <div><h2 class="ftit">About Tracks</h2><p class="fabout">${t("Revista digital de vinilo y música en español, curada desde Los Angeles para coleccionistas y escuchas pacientes.", "A digital magazine about vinyl and Spanish-language music, curated from Los Angeles for collectors and patient listeners.")}</p></div>
-          <div><h2 class="ftit">${t("Secciones", "Sections")}</h2><ul><li><a href="/resenas">${t("Reseñas", "Reviews")}</a></li><li><a href="/noticias">Blog &amp; ${t("Noticias", "News")}</a></li><li><a href="/#buscador">${t("Buscador", "Record finder")}</a></li><li><a href="/identificar">${t("Identificador de discos", "Record identifier")}</a></li><li><a href="/wishlist">Wishlist</a></li></ul></div>
+          <div><h2 class="ftit">${t("Secciones", "Sections")}</h2><ul><li><a href="/resenas">${t("Reseñas", "Reviews")}</a></li><li><a href="/noticias">Blog &amp; ${t("Noticias", "News")}</a></li><li><a href="/#buscador">${t("Buscador", "Record finder")}</a></li><li><a href="/identificar">${t("Identificador de discos", "Record identifier")}</a></li><li><a href="/acordes">${t("Acordes de guitarra", "Guitar chords")}</a></li><li><a href="/wishlist">Wishlist</a></li></ul></div>
           <div><h2 class="ftit">${t("Escenas", "Scenes")}</h2><ul><li><a href="/resenas#Rock">Rock en español</a></li><li><a href="/resenas#Pop">Pop</a></li><li><a href="/resenas#Alternativo">${t("Alternativo", "Alternative")}</a></li></ul></div>
-          <div><h2 class="ftit">${t("Sitio", "Site")}</h2><ul><li><a href="/about">About Tracks</a></li><li><a href="/about#privacidad">Privacy Policy</a></li><li><a href="${esc(VT.urlEnIdioma(otroIdioma))}" data-idioma="${otroIdioma}" hreflang="${otroIdioma}" lang="${otroIdioma}">${otroIdioma === "en" ? "English" : "Español"}</a></li></ul></div>
+          <div><h2 class="ftit">${t("Sitio", "Site")}</h2><ul><li><a href="/about">About Tracks</a></li><li><a href="/about#privacidad">Privacy Policy</a></li><li><a href="/terminos">${t("Términos", "Terms")}</a></li><li><a href="mailto:hello@vinilotracks.com">${t("Contacto", "Contact")}</a></li><li><a href="${esc(VT.urlEnIdioma(otroIdioma))}" data-idioma="${otroIdioma}" hreflang="${otroIdioma}" lang="${otroIdioma}">${otroIdioma === "en" ? "English" : "Español"}</a></li></ul></div>
         </div>
         <p class="afiliado mono">${t("Como afiliado de Amazon, Vinilo Tracks gana comisiones por compras que califiquen. Los links a Amazon no te cuestan nada extra.", "As an Amazon Associate, Vinilo Tracks earns from qualifying purchases. Amazon links don't cost you anything extra.")}</p>
         <div class="legal mono"><span>© ${new Date().getFullYear()} Vinilo Tracks · vinilotracks.com</span><span>${t("Datos de discos vía Discogs", "Record data via Discogs")}</span></div>

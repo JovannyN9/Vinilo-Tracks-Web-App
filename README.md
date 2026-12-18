@@ -109,7 +109,21 @@ Cada reseña busca sola su vinilo en Discogs (por artista y título) para mostra
 - Si alguien entra a una página en español con el celular en inglés y nunca ha escogido idioma, el servidor lo manda a `/en`. El botón **ES / EN** del header guarda la elección (cookie `vt_lang`) y eso manda sobre todo.
 - **Reseñas y notas en inglés:** `public/contenido/en/resenas.json` y `public/contenido/en/noticias.json`. Mismo `slug` que en español y solo los campos que cambian (`pais`, `estilo`, `extracto`, `cita`, `cuerpo`; en notas `titulo`, `categoria`, `extracto`, `cuerpo`). Lo que no esté traducido sale en español.
 - **Textos de la interfaz:** en el JavaScript se escriben con `VT.t("español", "English")`. Los textos fijos de los `.html` se traducen en `HTML_EN` dentro de `rutas/idioma.js`: si cambias un texto en un `.html`, cámbialo ahí también.
+- **Tarjetas de producto (guías):** en el `cuerpo` de una nota, un bloque `{ "productos": [ ... ] }` con `marca`, `modelo`, `imagen` (opcional: `/img/archivo.jpg`), `etiqueta`, `precio`, `specs`, `d` y `amazon` (lo que se busca en Amazon). Sin imagen sale el modelo en grande sobre un disco.
 - **Amazon:** el botón "Comprar en Amazon / Buy on Amazon" solo sale a quien está en Estados Unidos (zona horaria del dispositivo). El tag está en `VT.AMAZON_TAG` (`public/js/core.js`).
+
+## Diccionario de acordes (/acordes)
+
+- 204 acordes (12 notas × 17 tipos) con hasta 4 formas cada uno. Los datos están en `public/contenido/acordes.json` y los genera `python3 scripts/acordes.py`: el script prueba todas las posiciones del diapasón y solo se queda con las que tienen exactamente las notas del acorde, la raíz en el bajo y caben en la mano. Las formas abiertas clásicas (C, G, Am…) van primero.
+- Las páginas se arman en el servidor (`rutas/acordes.js`), con los diagramas en SVG; `public/js/acordes.js` solo pone el sonido.
+
+## Para agentes de IA
+
+- `/llms.txt`: resumen del sitio con links a todas las reseñas y guías.
+- Reseñas, notas y acordes se pueden pedir en Markdown con el encabezado `Accept: text/markdown`.
+- `robots.txt` trae `Content-Signal: search=yes, ai-input=yes, ai-train=no` (cámbialo en `rutas/seo.js` si quieres otra cosa).
+- La detección de idioma solo redirige a navegadores de personas; bots y agentes reciben la página que pidieron.
+- Contacto en el JSON-LD y en el footer (`hello@vinilotracks.com`); página de términos en `/terminos`. Para los links de redes (sameAs), llena `REDES` en el `.env` / panel de Hostinger.
 
 ## Videos en las cápsulas
 

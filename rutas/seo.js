@@ -56,9 +56,10 @@ module.exports = function crearSeo({ raiz, obtenerFicha, tokenListo }) {
   const recortar = (s, n = 158) => { s = String(s || "").replace(/\s+/g, " ").trim(); return s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…"; };
   const fecha = (iso, lang = "es") => { try { return new Date(iso + "T12:00:00").toLocaleDateString(lang === "en" ? "en-US" : "es-MX", { day: "numeric", month: "short", year: "numeric" }).replace(".", ""); } catch { return iso; } };
   const tx = (lang, es, en) => (lang === "en" ? en : es);
+  const acordes = require("./acordes")({ raiz, esc, tx });
   const fechaISO = iso => /^\d{4}-\d{2}-\d{2}$/.test(iso || "") ? `${iso}T12:00:00-08:00` : iso;
   const ld = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
-  const palabrasDe = bloques => (bloques || []).map(b => b.p || b.h2 || b.cita || (b.lista || []).join(" ") || (b.items || []).map(i => `${i.t} ${i.d}`).join(" ")).join(" ").split(/\s+/).filter(Boolean).length;
+  const palabrasDe = bloques => (bloques || []).map(b => b.p || b.h2 || b.cita || (b.lista || []).join(" ") || (b.items || []).map(i => `${i.t} ${i.d}`).join(" ") || (b.productos || []).map(p => `${p.marca} ${p.modelo} ${p.d}`).join(" ")).join(" ").split(/\s+/).filter(Boolean).length;
 
   /* ---------- imágenes responsivas ---------- */
   function srcsetDe(src) {
@@ -90,7 +91,25 @@ module.exports = function crearSeo({ raiz, obtenerFicha, tokenListo }) {
   }
 
   /* ---------- plantillas (iguales a las del navegador, en js/core.js) ---------- */
-  const cuerpo = bloques => (bloques || []).map(b =>
+  /* tarjeta de producto (guías de tornamesas y bocinas). Si no hay foto, va el modelo en grande sobre un disco. */
+  const linkAmazonProducto = q => `https://www.amazon.com/s?k=${encodeURIComponent(q)}&tag=jovannygarc08-20`;
+  const productos = (lista, lang) => `<div class="productos">${lista.map((p, i) => `
+    <article class="prod">
+      <div class="prod-media${p.imagen ? (p.ajuste === "cover" ? " prod-media-cover" : "") : " prod-media-ph"}">
+        ${p.imagen ? img(p.imagen, `${p.marca} ${p.modelo}`, { sizes: "(max-width: 700px) 92vw, 320px" }) : `<div class="prod-ph" aria-hidden="true"><span class="prod-ph-disc"></span><b>${esc(p.modelo)}</b><i>${esc(p.marca)}</i></div>`}
+        <span class="prod-n" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
+      </div>
+      <div class="prod-body">
+        ${p.etiqueta ? `<span class="prod-tag">${esc(p.etiqueta)}</span>` : ""}
+        <h3 class="prod-name"><small>${esc(p.marca)}</small>${esc(p.modelo)}</h3>
+        ${p.precio ? `<p class="prod-price"><span>${tx(lang, "Precio aprox.", "Approx. price")}</span> ${esc(p.precio)}</p>` : ""}
+        ${(p.specs || []).length ? `<ul class="prod-specs">${p.specs.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
+        <p class="prod-d">${esc(p.d)}</p>
+        ${p.amazon ? `<a class="btn-primary prod-buy" href="${esc(linkAmazonProducto(p.amazon))}" target="_blank" rel="sponsored noopener">${tx(lang, "Ver precio en Amazon", "Check price on Amazon")} →</a>` : ""}
+      </div>
+    </article>`).join("")}</div>`;
+  const cuerpo = (bloques, lang = "es") => (bloques || []).map(b =>
+    b.productos ? productos(b.productos, lang) :
     b.h2 ? `<h2>${esc(b.h2)}</h2>` :
     b.lista ? `<ol>${b.lista.map(i => `<li>${esc(i)}</li>`).join("")}</ol>` :
     b.items ? `<ol class="picks">${b.items.map(i => `<li><strong>${esc(i.t)}</strong><span>${esc(i.d)}</span></li>`).join("")}</ol>` :
@@ -147,7 +166,7 @@ module.exports = function crearSeo({ raiz, obtenerFicha, tokenListo }) {
           <blockquote class="pull">“${esc(r.cita)}”</blockquote>
           <div class="ficha" id="ficha"></div>
         </aside>
-        <div class="prose">${cuerpo(r.cuerpo)}</div>
+        <div class="prose">${cuerpo(r.cuerpo, lang)}</div>
       </div>
     </article>
 
@@ -173,7 +192,7 @@ module.exports = function crearSeo({ raiz, obtenerFicha, tokenListo }) {
       </div>
       <div class="wrap article-body">
         <p class="article-lede">${esc(n.extracto)}</p>
-        <div class="prose">${cuerpo(n.cuerpo)}</div>
+        <div class="prose">${cuerpo(n.cuerpo, lang)}</div>
       </div>
     </article>
     <section class="wrap more-section" aria-labelledby="sigue-leyendo">
@@ -187,6 +206,10 @@ module.exports = function crearSeo({ raiz, obtenerFicha, tokenListo }) {
     "@type": "Organization", "@id": SITIO + "/#org", name: MARCA, url: SITIO + "/",
     logo: { "@type": "ImageObject", url: abs("/img/icon-512.png"), width: 512, height: 512 },
     description: "Revista digital de vinilo y música en español, curada desde Los Angeles.",
+    email: "hello@vinilotracks.com",
+    contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: "hello@vinilotracks.com", availableLanguage: ["es", "en"] },
+    founder: { "@type": "Person", name: "Jovanny García" },
+    address: { "@type": "PostalAddress", addressLocality: "Los Angeles", addressRegion: "CA", addressCountry: "US" },
     ...(process.env.REDES ? { sameAs: process.env.REDES.split(",").map(s => s.trim()).filter(Boolean) } : {})
   };
   const WEB = { "@type": "WebSite", "@id": SITIO + "/#web", name: MARCA, url: SITIO + "/", inLanguage: ["es", "en"], publisher: { "@id": SITIO + "/#org" } };
@@ -229,6 +252,12 @@ module.exports = function crearSeo({ raiz, obtenerFicha, tokenListo }) {
       ld: [{ "@type": "AboutPage", url: SITIO + "/about", name: "Sobre Vinilo Tracks", isPartOf: { "@id": SITIO + "/#web" } }],
       migas: [["Inicio", "/"], ["About", "/about"]]
     },
+    "/terminos": {
+      titulo: "Términos de uso · Vinilo Tracks",
+      desc: "Términos de uso de Vinilo Tracks: el contenido, los datos de Discogs, los links de afiliado de Amazon, las cuentas y cómo contactarnos.",
+      ld: [{ "@type": "WebPage", url: SITIO + "/terminos", name: "Términos de uso", isPartOf: { "@id": SITIO + "/#web" } }],
+      migas: [["Inicio", "/"], ["Términos", "/terminos"]]
+    },
     "/wishlist": { titulo: "Tu wishlist · Vinilo Tracks", desc: "Los vinilos que quieres conseguir.", noindex: true },
     "/auth/callback": { titulo: "Entrando · Vinilo Tracks", desc: "Iniciando sesión.", noindex: true }
   };
@@ -258,6 +287,11 @@ module.exports = function crearSeo({ raiz, obtenerFicha, tokenListo }) {
       titulo: "About Vinilo Tracks: a Vinyl Magazine for Spanish-Language Music",
       desc: "What Vinilo Tracks is, who's behind it and how we curate: rock, pop and alternative music in Spanish, from Los Angeles, for collectors and patient listeners.",
       migas: [["Home", "/"], ["About", "/about"]]
+    },
+    "/terminos": {
+      titulo: "Terms of Use · Vinilo Tracks",
+      desc: "Vinilo Tracks terms of use: our content, Discogs data, Amazon affiliate links, accounts and how to reach us.",
+      migas: [["Home", "/"], ["Terms", "/terminos"]]
     },
     "/wishlist": { titulo: "Your wishlist · Vinilo Tracks", desc: "The records you want to find." },
     "/auth/callback": { titulo: "Signing in · Vinilo Tracks", desc: "Signing you in." }
@@ -327,6 +361,23 @@ module.exports = function crearSeo({ raiz, obtenerFicha, tokenListo }) {
             articleSection: n.categoria, wordCount: palabrasDe(n.cuerpo)
           },
           migasL([[tx(lang, "Inicio", "Home"), "/"], [tx(lang, "Blog & Noticias", "Blog & News"), "/noticias"], [n.titulo, ruta]])
+        ]
+      };
+    }
+
+    if (archivo === "acordes.html") {
+      const slug = ruta === "/acordes" ? null : decodeURIComponent(ruta.split("/").pop());
+      const a = acordes.meta(slug, lang);
+      if (!a) return metaDe(req, "404.html", 404);
+      return {
+        ...base, titulo: a.titulo, desc: recortar(a.desc), contenido: a.contenido,
+        ld: [
+          {
+            "@type": "LearningResource", url: abs(L(ruta)), name: a.titulo.replace(/ · Vinilo Tracks$/, ""), description: a.desc,
+            inLanguage: lang, learningResourceType: tx(lang, "Diagrama de acordes", "Chord chart"), educationalLevel: tx(lang, "Principiante", "Beginner"),
+            isPartOf: { "@id": SITIO + "/#web" }, publisher: { "@id": SITIO + "/#org" }
+          },
+          migasL([[tx(lang, "Inicio", "Home"), "/"], [tx(lang, "Acordes", "Chords"), "/acordes"], ...(a.acorde ? [[a.acorde.simbolo, ruta]] : [])])
         ]
       };
     }
@@ -431,27 +482,29 @@ module.exports = function crearSeo({ raiz, obtenerFicha, tokenListo }) {
       `<script>window.VT_IMG=${JSON.stringify(imagenes()).replace(/</g, "\\u003c")}</script>`
     ].filter(Boolean).join("\n");
 
+    /* ojo: siempre con función, no con texto. En un texto de reemplazo, "$250" o "$1,400"
+       se leen como grupos ($2, $1) y rompen la página. */
     let out = html
-      .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(m.titulo)}</title>`)
-      .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(m.desc)}">`)
+      .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(m.titulo)}</title>`)
+      .replace(/<meta name="description"[^>]*>/, () => `<meta name="description" content="${esc(m.desc)}">`)
       .replace(/<link rel="icon" href="data:[^>]*>\n?/, "")
-      .replace("</head>", head + "\n</head>");
+      .replace("</head>", () => head + "\n</head>");
 
     /* "Saltar al contenido" + el <main> enfocable */
     const idMain = (out.match(/<main\b[^>]*\sid="([^"]+)"/) || [])[1];
     if (idMain) out = out.replace(/<main\b/, `<main tabindex="-1"`);
     else out = out.replace(/<main\b/, `<main id="principal" tabindex="-1"`);
-    out = out.replace(/<body([^>]*)>/, `<body$1>\n<a class="skip-link" href="#${idMain || "principal"}">${tx(lang, "Saltar al contenido", "Skip to content")}</a>`);
+    out = out.replace(/<body([^>]*)>/, (t, attrs) => `<body${attrs}>\n<a class="skip-link" href="#${idMain || "principal"}">${tx(lang, "Saltar al contenido", "Skip to content")}</a>`);
 
     /* contenido ya escrito para reseñas y notas */
-    if (m.contenido) out = out.replace(/(<main\b[^>]*>)[\s\S]*?(<\/main>)/, `$1${m.contenido}$2`);
+    if (m.contenido) out = out.replace(/(<main\b[^>]*>)[\s\S]*?(<\/main>)/, (t, abre, cierra) => abre + m.contenido + cierra);
 
     out = mejorarImagenes(out);
     return { html: out, status: m.status || status };
   }
 
   /* ---------- redirecciones 301 y encabezados ---------- */
-  const LIMPIAS = { "index": "/", "resenas": "/resenas", "resena": "/resenas", "noticias": "/noticias", "noticia": "/noticias", "identificar": "/identificar", "about": "/about", "wishlist": "/wishlist", "vinilo": "/", "404": "/" };
+  const LIMPIAS = { "terminos": "/terminos", "index": "/", "resenas": "/resenas", "resena": "/resenas", "noticias": "/noticias", "noticia": "/noticias", "identificar": "/identificar", "about": "/about", "acordes": "/acordes", "wishlist": "/wishlist", "vinilo": "/", "404": "/" };
   function antes(req, res, next) {
     const host = (req.headers.host || "").toLowerCase();
     // www.vinilotracks.com → vinilotracks.com (una sola versión para Google)
@@ -487,6 +540,11 @@ Disallow: /wishlist
 Disallow: /en/auth/
 Disallow: /en/wishlist
 
+# Cómo se puede usar el contenido (https://contentsignals.org)
+# search: sí · respuestas de IA con link (ai-input): sí · entrenar modelos (ai-train): no
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+# Resumen del sitio para agentes de IA: ${SITIO}/llms.txt
 Sitemap: ${SITIO}/sitemap.xml
 `);
     });
@@ -501,6 +559,9 @@ Sitemap: ${SITIO}/sitemap.xml
         { loc: "/noticias", lastmod: ultima(ns) || hoy, prioridad: "0.8", frec: "weekly" },
         { loc: "/identificar", prioridad: "0.8", frec: "monthly" },
         { loc: "/about", prioridad: "0.4", frec: "yearly" },
+        { loc: "/terminos", prioridad: "0.2", frec: "yearly" },
+        { loc: "/acordes", prioridad: "0.8", frec: "monthly" },
+        ...acordes.lista().map(a => ({ loc: `/acordes/${a.slug}`, prioridad: ["mayor", "menor", "7"].includes(a.tipo) ? "0.6" : "0.5", frec: "yearly" })),
         ...rs.map(r => ({ loc: `/resenas/${r.slug}`, lastmod: r.actualizado || r.fecha, prioridad: "0.8", frec: "monthly", img: [r.portada, r.foto].filter(Boolean), titulo: `${r.artista} – ${r.titulo}` })),
         ...ns.map(n => ({ loc: `/noticias/${n.slug}`, lastmod: n.actualizado || n.fecha, prioridad: "0.7", frec: "monthly", img: [n.imagen].filter(Boolean), titulo: n.titulo }))
       ];
@@ -566,8 +627,86 @@ ${items.map(i => `  <item>
       }));
     });
 
+    app.get("/llms.txt", (req, res) => res.type("text/plain; charset=utf-8").set("Cache-Control", "public, max-age=3600").send(llms()));
+
     // los navegadores viejos piden /favicon.ico por su cuenta
     app.get("/favicon.ico", (req, res) => res.redirect(301, "/img/icon-48.png"));
+  }
+
+  /* =======================================================
+     MARKDOWN para agentes de IA (Accept: text/markdown) y /llms.txt
+     ======================================================= */
+  const amz = q => `https://www.amazon.com/s?k=${encodeURIComponent(q)}&tag=jovannygarc08-20`;
+  const mdCuerpo = (bloques, lang) => (bloques || []).map(b =>
+    b.h2 ? `## ${b.h2}` :
+    b.lista ? b.lista.map((x, i) => `${i + 1}. ${x}`).join("\n") :
+    b.items ? b.items.map(i => `- **${i.t}:** ${i.d}`).join("\n") :
+    b.productos ? b.productos.map((p, i) => [
+      `### ${i + 1}. ${p.marca} ${p.modelo}${p.etiqueta ? ` — ${p.etiqueta}` : ""}`,
+      p.precio ? `- ${tx(lang, "Precio aprox.", "Approx. price")}: ${p.precio}` : "",
+      (p.specs || []).length ? `- ${p.specs.join(" · ")}` : "",
+      "", p.d, "", p.amazon ? `[${tx(lang, "Ver precio en Amazon", "Check price on Amazon")}](${amz(p.amazon)})` : ""
+    ].filter(x => x !== null).join("\n")).join("\n\n") :
+    b.cita ? `> ${b.cita}` : b.p
+  ).join("\n\n");
+
+  async function markdown(req, archivo) {
+    const lang = idioma.esIngles(req.path) ? "en" : "es";
+    const ruta = idioma.sinPrefijo(req.path.replace(/\/+$/, "") || "/");
+    const url = abs(idioma.conPrefijo(ruta, lang));
+    const pie = `\n\n---\n${tx(lang, "Fuente", "Source")}: ${url} · Vinilo Tracks · ${tx(lang, "Resumen del sitio", "Site summary")}: ${SITIO}/llms.txt\n`;
+    if (archivo === "resena.html") {
+      const r = resenas(lang).find(x => x.slug === decodeURIComponent(ruta.split("/").pop()));
+      if (!r) return null;
+      return { texto: `# ${r.artista} – ${r.titulo} (${r.anio})\n\n**${tx(lang, "Calificación", "Score")}:** ${Number(r.calificacion).toFixed(1)}/10 · ${r.pais} · ${r.estilo} · ${r.autor}, ${r.fecha}\n\n> ${r.extracto}\n\n${mdCuerpo(r.cuerpo, lang)}${pie}` };
+    }
+    if (archivo === "noticia.html") {
+      const n = noticias(lang).find(x => x.slug === decodeURIComponent(ruta.split("/").pop()));
+      if (!n) return null;
+      return { texto: `# ${n.titulo}\n\n${n.categoria} · ${n.autor}, ${n.fecha}\n\n> ${n.extracto}\n\n${mdCuerpo(n.cuerpo, lang)}${pie}` };
+    }
+    if (archivo === "acordes.html") {
+      const slug = ruta === "/acordes" ? null : decodeURIComponent(ruta.split("/").pop());
+      if (!slug) return { texto: `# ${tx(lang, "Diccionario de acordes de guitarra", "Guitar chord dictionary")}\n\n${acordes.lista().map(a => `- [${a.simbolo}](${abs(idioma.conPrefijo("/acordes/" + a.slug, lang))})`).join("\n")}${pie}` };
+      const a = acordes.acorde(slug);
+      if (!a) return null;
+      return { texto: `# ${a.simbolo} — ${acordes.nombre(a, lang)}\n\n- ${tx(lang, "Notas", "Notes")}: ${a.notas.map(n => lang === "en" ? n.en : n.es).join(", ")}\n- ${tx(lang, "Fórmula", "Formula")}: ${a.notas.map(n => n.intervalo).join(" ")}\n\n## ${tx(lang, "Formas (de la 6ª cuerda a la 1ª; x = no suena, 0 = al aire)", "Shapes (6th string to 1st; x = muted, 0 = open)")}\n\n${a.formas.map((f, i) => `${i + 1}. \`${f.tab}\` — ${tx(lang, "dedos", "fingers")} ${f.dedos.map((d, c) => f.trastes[c] > 0 ? d : "-").join("")}${f.cejilla ? tx(lang, ` (cejilla en el traste ${f.cejilla.traste})`, ` (barre at fret ${f.cejilla.traste})`) : ""}`).join("\n")}${pie}` };
+    }
+    if (archivo === "index.html") {
+      return { texto: `# Vinilo Tracks\n\n${tx(lang, "Revista digital de vinilo y música en español (rock, pop y alternativo), hecha en Los Angeles.", "A vinyl magazine for Spanish-language music (rock, pop and alternative), made in Los Angeles.")}\n\n## ${tx(lang, "Reseñas recientes", "Latest reviews")}\n\n${resenas(lang).slice(0, 12).map(r => `- [${r.artista} – ${r.titulo} (${r.anio})](${abs(idioma.conPrefijo("/resenas/" + r.slug, lang))}): ${r.extracto}`).join("\n")}\n\n## ${tx(lang, "Guías y listas", "Guides and lists")}\n\n${noticias(lang).map(n => `- [${n.titulo}](${abs(idioma.conPrefijo("/noticias/" + n.slug, lang))}): ${n.extracto}`).join("\n")}${pie}` };
+    }
+    return null;
+  }
+
+  function llms() {
+    const L = (u, lang) => abs(idioma.conPrefijo(u, lang));
+    return `# Vinilo Tracks
+
+> Revista digital de vinilo y música en español (rock, pop rock y alternativo de México, Argentina, España, Chile y Latinoamérica), hecha en Los Angeles por Jovanny García. Reseñas de discos, guías para coleccionistas, un buscador curado de vinilos (datos de Discogs), un identificador de ediciones y un diccionario de acordes de guitarra. Todo el sitio está en español y en inglés (versión inglesa bajo /en).
+
+> A vinyl magazine for Spanish-language music, made in Los Angeles. Album reviews, collector guides, a curated vinyl finder (Discogs data), an edition identifier and a guitar chord dictionary. Available in Spanish and English (English under /en).
+
+Cualquier página de reseña, nota o acorde se puede pedir en Markdown con el encabezado \`Accept: text/markdown\`.
+Contacto: hello@vinilotracks.com
+
+## Secciones / Sections
+- [Inicio](${L("/", "es")}) · [Home](${L("/", "en")})
+- [Reseñas de discos](${L("/resenas", "es")}) · [Album reviews](${L("/resenas", "en")})
+- [Blog: guías y listas](${L("/noticias", "es")}) · [Guides and lists](${L("/noticias", "en")})
+- [Identificador de vinilos, CDs y casetes](${L("/identificar", "es")}) · [Record identifier](${L("/identificar", "en")})
+- [Diccionario de acordes de guitarra](${L("/acordes", "es")}) · [Guitar chord dictionary](${L("/acordes", "en")})
+- [Sobre Vinilo Tracks](${L("/about", "es")}) · [Términos](${L("/terminos", "es")})
+
+## Reseñas / Reviews
+${resenas("es").map(r => `- [${r.artista} – ${r.titulo} (${r.anio})](${L("/resenas/" + r.slug, "es")}): ${r.extracto} ([English](${L("/resenas/" + r.slug, "en")}))`).join("\n")}
+
+## Guías y listas / Guides and lists
+${noticias("es").map(n => `- [${n.titulo}](${L("/noticias/" + n.slug, "es")}): ${n.extracto} ([English](${L("/noticias/" + n.slug, "en")}))`).join("\n")}
+
+## Opcional / Optional
+- [Sitemap](${SITIO}/sitemap.xml)
+- [RSS](${SITIO}/feed.xml)
+`;
   }
 
   /* ---------- caché de archivos estáticos ---------- */
@@ -579,5 +718,5 @@ ${items.map(i => `  <item>
     else res.set("Cache-Control", "public, max-age=86400");
   }
 
-  return { antes, rutas, preparar, cabecerasEstaticas, SITIO };
+  return { antes, rutas, preparar, markdown, cabecerasEstaticas, SITIO };
 };

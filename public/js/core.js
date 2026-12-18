@@ -308,8 +308,27 @@
     </div>`;
   };
 
+  /* tarjetas de producto (guías). Mismo HTML que rutas/seo.js */
+  const linkAmazonProducto = q => `https://www.amazon.com/s?k=${encodeURIComponent(q)}&tag=${VT.AMAZON_TAG}`;
+  VT.productos = lista => `<div class="productos">${lista.map((p, i) => `
+    <article class="prod">
+      <div class="prod-media${p.imagen ? (p.ajuste === "cover" ? " prod-media-cover" : "") : " prod-media-ph"}">
+        ${p.imagen ? VT.img(p.imagen, `${p.marca} ${p.modelo}`, { sizes: "(max-width: 700px) 92vw, 320px" }) : `<div class="prod-ph" aria-hidden="true"><span class="prod-ph-disc"></span><b>${VT.esc(p.modelo)}</b><i>${VT.esc(p.marca)}</i></div>`}
+        <span class="prod-n" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
+      </div>
+      <div class="prod-body">
+        ${p.etiqueta ? `<span class="prod-tag">${VT.esc(p.etiqueta)}</span>` : ""}
+        <h3 class="prod-name"><small>${VT.esc(p.marca)}</small>${VT.esc(p.modelo)}</h3>
+        ${p.precio ? `<p class="prod-price"><span>${VT.t("Precio aprox.", "Approx. price")}</span> ${VT.esc(p.precio)}</p>` : ""}
+        ${(p.specs || []).length ? `<ul class="prod-specs">${p.specs.map(s => `<li>${VT.esc(s)}</li>`).join("")}</ul>` : ""}
+        <p class="prod-d">${VT.esc(p.d)}</p>
+        ${p.amazon ? `<a class="btn-primary prod-buy" href="${VT.esc(linkAmazonProducto(p.amazon))}" target="_blank" rel="sponsored noopener">${VT.t("Ver precio en Amazon", "Check price on Amazon")} →</a>` : ""}
+      </div>
+    </article>`).join("")}</div>`;
+
   /* bloques de texto de reseñas/noticias */
   VT.cuerpo = bloques => bloques.map(b =>
+    b.productos ? VT.productos(b.productos) :
     b.h2 ? `<h2>${VT.esc(b.h2)}</h2>` :
     b.lista ? `<ol>${b.lista.map(i => `<li>${VT.esc(i)}</li>`).join("")}</ol>` :
     b.items ? `<ol class="picks">${b.items.map(i => `<li><strong>${VT.esc(i.t)}</strong><span>${VT.esc(i.d)}</span></li>`).join("")}</ol>` :

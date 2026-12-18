@@ -23,9 +23,15 @@ function leerCookie(req, nombre) {
 }
 
 /* ¿Esta visita a una página en español se va a /en? */
+/* Solo se redirige a navegadores de personas. Bots, buscadores y agentes de IA
+   siempre reciben la página que pidieron (si no, algunos no siguen el 302 y ven el sitio vacío). */
+const NO_PERSONA = /bot|crawl|spider|slurp|agent|gpt|claude|anthropic|perplexity|headless|preview|lighthouse|python|curl|wget|fetch|scan|monitor/i;
+const esPersona = req => { const ua = req.get("user-agent") || ""; return /Mozilla\//.test(ua) && !NO_PERSONA.test(ua); };
+
 function redireccionPorIdioma(req, res, next) {
   if (req.method !== "GET" || esIngles(req.path)) return next();
   res.vary("Accept-Language");
+  if (!esPersona(req)) return next();
   const elegido = leerCookie(req, COOKIE);
   if (elegido === "es" || elegido === "en") {
     if (elegido === "en") return res.redirect(302, conPrefijo(req.path, "en") + (req.originalUrl.slice(req.path.length) || ""));
@@ -116,6 +122,9 @@ const HTML_EN = [
   ['<p>Si creas una cuenta, guardamos tu correo y los discos de tu wishlist, y nada más. La cuenta existe solo para que tu wishlist te siga a todos tus dispositivos. No vendemos tus datos ni te mandamos publicidad.</p>',
    '<p>If you create an account, we store your email and the records on your wishlist, nothing else. The account only exists so your wishlist follows you to all your devices. We don\'t sell your data or send you ads.</p>'],
 
+  ['<h2 id="contacto">Contacto</h2>\n      <p>Escríbenos a <a href="mailto:hello@vinilotracks.com">hello@vinilotracks.com</a> para dudas, correcciones o colaboraciones. Lee también los <a href="/terminos">términos de uso</a>.</p>',
+   '<h2 id="contacto">Contact</h2>\n      <p>Write to us at <a href="mailto:hello@vinilotracks.com">hello@vinilotracks.com</a> for questions, corrections or collaborations. See also our <a href="/terminos">terms of use</a>.</p>'],
+
   /* 404 */
   ['<h1>Este surco está vacío</h1><p>La página que buscas no existe o se movió.</p><a class="btn-primary" href="/">Volver al inicio</a>',
    '<h1>This groove is empty</h1><p>The page you\'re looking for doesn\'t exist or has moved.</p><a class="btn-primary" href="/">Back to home</a>'],
@@ -140,8 +149,14 @@ function linkEn(href) {
 }
 const enlacesEn = html => html.replace(/\bhref="(\/[^"]*)"/g, (t, h) => `href="${linkEn(h)}"`);
 
+/* Bloques largos (como los términos): en el .html va
+     <!--es--> texto en español <!--/es--><template data-en> English text </template>
+   En inglés se queda el de adentro del template; en español se borra el template. */
+const bloquesEs = html => html.replace(/<template data-en>[\s\S]*?<\/template>/g, "").replace(/<!--\/?es-->/g, "");
+const bloquesEn = html => html.replace(/<!--es-->[\s\S]*?<!--\/es-->\s*<template data-en>([\s\S]*?)<\/template>/g, (t, en) => en);
+
 function traducirHtml(html) {
-  let out = html.replace('<html lang="es">', '<html lang="en">');
+  let out = bloquesEn(html).replace('<html lang="es">', '<html lang="en">');
   for (const [es, en] of HTML_EN) out = out.split(es).join(en);
   return out;
 }
@@ -193,4 +208,4 @@ function erroresApi(req, res, next) {
   next();
 }
 
-module.exports = { COOKIE, esIngles, sinPrefijo, conPrefijo, redireccionPorIdioma, traducirHtml, enlacesEn, erroresApi };
+module.exports = { bloquesEs, COOKIE, esIngles, sinPrefijo, conPrefijo, redireccionPorIdioma, traducirHtml, enlacesEn, erroresApi };

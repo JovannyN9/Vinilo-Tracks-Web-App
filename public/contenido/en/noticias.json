@@ -5,34 +5,76 @@
     "categoria": "Lists",
     "extracto": "A short list for anyone who wants to start their collection with the Spanish-language scene of the last decade.",
     "cuerpo": [
-      { "p": "If you're just starting out and don't know where to begin, here are ten albums that play well start to finish, that you can find on vinyl and that hold up to plenty of spins. No ranking: they're in order by year." },
-      { "lista": [
-        "Zoé — Prográmaton (2011)",
-        "Vetusta Morla — Mapas (2011)",
-        "Carla Morrison — Déjenme Llorar (2012)",
-        "Babasónicos — Romantisísmico (2013)",
-        "Los Bunkers — La Velocidad de la Luz (2013)",
-        "Enjambre — Daltónico (2014)",
-        "Mon Laferte — Vol. 1 (2015)",
-        "Little Jesus — Río Salvaje (2016)",
-        "El Mató a un Policía Motorizado — La Síntesis O'Konor (2017)",
-        "Zoé — Aztlán (2018)"
-      ] },
-      { "h2": "Why each one" },
-      { "items": [
-        { "t": "Prográmaton", "d": "Zoé at their most spacey: synths, echoing guitars and choruses made for stadium sing-alongs." },
-        { "t": "Mapas", "d": "The album that made Vetusta Morla the big band of Spain's indie scene. Epic without being pretentious." },
-        { "t": "Déjenme Llorar", "d": "Carla Morrison, almost in a whisper. Few Spanish-language heartbreak songs hurt this beautifully." },
-        { "t": "Romantisísmico", "d": "Babasónicos making elegant, slightly cynical pop. Argentine irony with hooks that won't let go." },
-        { "t": "La Velocidad de la Luz", "d": "Los Bunkers at their most pop and most polished, shortly before their hiatus. A fitting close to a chapter." },
-        { "t": "Daltónico", "d": "Enjambre with their sound fully formed: retro-tinged rock, melancholy and Navejas' voice up front." },
-        { "t": "Vol. 1", "d": "The album that put Mon Laferte everywhere. Bolero, rock and cumbia on the same record." },
-        { "t": "Río Salvaje", "d": "Little Jesus growing up: bright indie pop, clean guitars and songs for driving with the windows down." },
-        { "t": "La Síntesis O'Konor", "d": "Repetitive guitars and simple lyrics that cut deep. Argentina's cult indie band at its best." },
-        { "t": "Aztlán", "d": "Zoé goes back to its roots and wins the Grammy. A long, carefully made album that was born for vinyl." }
-      ] },
-      { "h2": "Before you buy" },
-      { "p": "Check the edition in the Vinilo Tracks record finder or the identifier: many of these albums have several pressings, and they don't all cost the same. And if you already own one of them, pass this list along to someone who's just getting started." }
+      {
+        "p": "If you're just starting out and don't know where to begin, here are ten albums that play well start to finish, that you can find on vinyl and that hold up to plenty of spins. No ranking: they're in order by year."
+      },
+      {
+        "lista": [
+          "Zoé — Prográmaton (2011)",
+          "Vetusta Morla — Mapas (2011)",
+          "Carla Morrison — Déjenme Llorar (2012)",
+          "Babasónicos — Romantisísmico (2013)",
+          "Los Bunkers — La Velocidad de la Luz (2013)",
+          "Enjambre — Daltónico (2014)",
+          "Mon Laferte — Vol. 1 (2015)",
+          "Little Jesus — Río Salvaje (2016)",
+          "El Mató a un Policía Motorizado — La Síntesis O'Konor (2017)",
+          "Zoé — Aztlán (2018)"
+        ]
+      },
+      {
+        "h2": "Why each one"
+      },
+      {
+        "items": [
+          {
+            "t": "Prográmaton",
+            "d": "Zoé at their most spacey: synths, echoing guitars and choruses made for stadium sing-alongs."
+          },
+          {
+            "t": "Mapas",
+            "d": "The album that made Vetusta Morla the big band of Spain's indie scene. Epic without being pretentious."
+          },
+          {
+            "t": "Déjenme Llorar",
+            "d": "Carla Morrison, almost in a whisper. Few Spanish-language heartbreak songs hurt this beautifully."
+          },
+          {
+            "t": "Romantisísmico",
+            "d": "Babasónicos making elegant, slightly cynical pop. Argentine irony with hooks that won't let go."
+          },
+          {
+            "t": "La Velocidad de la Luz",
+            "d": "Los Bunkers at their most pop and most polished, shortly before their hiatus. A fitting close to a chapter."
+          },
+          {
+            "t": "Daltónico",
+            "d": "Enjambre with their sound fully formed: retro-tinged rock, melancholy and Navejas' voice up front."
+          },
+          {
+            "t": "Vol. 1",
+            "d": "The album that put Mon Laferte everywhere. Bolero, rock and cumbia on the same record."
+          },
+          {
+            "t": "Río Salvaje",
+            "d": "Little Jesus growing up: bright indie pop, clean guitars and songs for driving with the windows down."
+          },
+          {
+            "t": "La Síntesis O'Konor",
+            "d": "Repetitive guitars and simple lyrics that cut deep. Argentina's cult indie band at its best."
+          },
+          {
+            "t": "Aztlán",
+            "d": "Zoé goes back to its roots and wins the Grammy. A long, carefully made album that was born for vinyl."
+          }
+        ]
+      },
+      {
+        "h2": "Before you buy"
+      },
+      {
+        "p": "Check the edition in the Vinilo Tracks record finder or the identifier: many of these albums have several pressings, and they don't all cost the same. And if you already own one of them, pass this list along to someone who's just getting started."
+      }
     ]
   },
   {
@@ -41,22 +83,54 @@
     "categoria": "Guides",
     "extracto": "What to buy first, how much to spend and how to avoid piling up records you'll never play.",
     "cuerpo": [
-      { "p": "Starting a vinyl collection is so exciting that it's easy to get it wrong: buying on impulse, overpaying for any old reissue or filling up on records you'll only play once. This guide is for starting with a cool head and with the music that actually moves you." },
-      { "h2": "First, the turntable" },
-      { "p": "You don't need to spend a fortune, but you should avoid the cheapest suitcase record players: many have a heavy needle and a tonearm with no adjustment that wears down the grooves over time. Look for one with an adjustable counterweight on the tonearm and the option to swap the cartridge. If it's used, ask to try it first." },
-      { "p": "The sound also depends on what you plug it into. If the turntable doesn't have a built-in preamp, you'll need a separate one or an amplifier with a phono input. A decent pair of speakers makes more difference than almost any other upgrade." },
-      { "h2": "Buy what you listen to" },
-      { "p": "The simplest rule is the best one: start with the albums you already play all the way through on streaming. If you know an album from start to finish, you'll enjoy it even more on vinyl. Records you buy just because they're \"classics\" or because they look good on the shelf tend to end up unplayed." },
-      { "p": "Make a short list of five or ten albums that are essential to you and go after them little by little. The Vinilo Tracks wishlist is made for exactly that: save what you want and you won't forget it when you finally spot it in a store." },
-      { "h2": "New, used or reissue" },
-      { "p": "A new, sealed record guarantees it isn't scratched, but it costs more. A used one can be a gem or a trap: hold the record up to the light, look for scratches you can feel with a fingernail and ask if you can listen to it. Light wear marks are almost never audible; a deep scratch always is." },
-      { "p": "Reissues are the easiest way to get albums that are out of print, but they're not all equal. Some are cut from the original masters and sound incredible; others are made from compressed digital files. Before you buy, look up the edition on Discogs or in our identifier to see who made it and what people think of it." },
-      { "h2": "How much to spend" },
-      { "p": "Set a monthly budget and stick to it. Two records a month that you really want beat ten bought on sale. To know whether a price is fair, check the price range on Discogs: if they're asking a lot more than the median sale price, wait. Another copy always turns up." },
-      { "h2": "Where to look" },
-      { "p": "Independent record stores, swap meets and record fairs are the best places to find surprises and talk with people who know their stuff. Online, Discogs works as a huge collectors' marketplace, and independent bands often sell their own pressings on Bandcamp or at their shows, where more of the money goes straight to them." },
-      { "h2": "Take care of what you have" },
-      { "p": "A collection isn't measured by size. Store your records upright, away from sunlight and heat, in clean sleeves. Ten well-kept records you play often are worth more than a hundred dusty ones. Over time your shelf will tell your story: let it grow at your own pace." }
+      {
+        "p": "Starting a vinyl collection is so exciting that it's easy to get it wrong: buying on impulse, overpaying for any old reissue or filling up on records you'll only play once. This guide is for starting with a cool head and with the music that actually moves you."
+      },
+      {
+        "h2": "First, the turntable"
+      },
+      {
+        "p": "You don't need to spend a fortune, but you should avoid the cheapest suitcase record players: many have a heavy needle and a tonearm with no adjustment that wears down the grooves over time. Look for one with an adjustable counterweight on the tonearm and the option to swap the cartridge. If it's used, ask to try it first."
+      },
+      {
+        "p": "The sound also depends on what you plug it into. If the turntable doesn't have a built-in preamp, you'll need a separate one or an amplifier with a phono input. A decent pair of speakers makes more difference than almost any other upgrade."
+      },
+      {
+        "h2": "Buy what you listen to"
+      },
+      {
+        "p": "The simplest rule is the best one: start with the albums you already play all the way through on streaming. If you know an album from start to finish, you'll enjoy it even more on vinyl. Records you buy just because they're \"classics\" or because they look good on the shelf tend to end up unplayed."
+      },
+      {
+        "p": "Make a short list of five or ten albums that are essential to you and go after them little by little. The Vinilo Tracks wishlist is made for exactly that: save what you want and you won't forget it when you finally spot it in a store."
+      },
+      {
+        "h2": "New, used or reissue"
+      },
+      {
+        "p": "A new, sealed record guarantees it isn't scratched, but it costs more. A used one can be a gem or a trap: hold the record up to the light, look for scratches you can feel with a fingernail and ask if you can listen to it. Light wear marks are almost never audible; a deep scratch always is."
+      },
+      {
+        "p": "Reissues are the easiest way to get albums that are out of print, but they're not all equal. Some are cut from the original masters and sound incredible; others are made from compressed digital files. Before you buy, look up the edition on Discogs or in our identifier to see who made it and what people think of it."
+      },
+      {
+        "h2": "How much to spend"
+      },
+      {
+        "p": "Set a monthly budget and stick to it. Two records a month that you really want beat ten bought on sale. To know whether a price is fair, check the price range on Discogs: if they're asking a lot more than the median sale price, wait. Another copy always turns up."
+      },
+      {
+        "h2": "Where to look"
+      },
+      {
+        "p": "Independent record stores, swap meets and record fairs are the best places to find surprises and talk with people who know their stuff. Online, Discogs works as a huge collectors' marketplace, and independent bands often sell their own pressings on Bandcamp or at their shows, where more of the money goes straight to them."
+      },
+      {
+        "h2": "Take care of what you have"
+      },
+      {
+        "p": "A collection isn't measured by size. Store your records upright, away from sunlight and heat, in clean sleeves. Ten well-kept records you play often are worth more than a hundred dusty ones. Over time your shelf will tell your story: let it grow at your own pace."
+      }
     ]
   },
   {
@@ -65,20 +139,48 @@
     "categoria": "Guides",
     "extracto": "The basics to keep your records sounding good for years.",
     "cuerpo": [
-      { "p": "A well-kept record can sound just as good fifty years from now. A poorly stored one can warp or fill up with noise in a few months. The good news is that taking care of them is simple and cheap: all it takes is a few habits and a couple of tools." },
-      { "h2": "How to hold a record" },
-      { "p": "Always hold the record by its edge and by the center label, never by the grooves. The oil on your fingers traps dust, and that dust is what you hear as clicks and pops. Slide it out of the sleeve gently, without dragging it, and put it back as soon as you're done listening." },
-      { "h2": "Everyday cleaning" },
-      { "p": "Before each play, run a carbon fiber anti-static brush over the record while it spins, from the inside out, and lift it at the end so you don't leave the dust at the edge. It takes ten seconds and makes a huge difference in the sound." },
-      { "p": "The needle gets dirty too. Clean it every so often with a small stylus brush, always from back to front, in the same direction the record turns. A dirty needle sounds bad and also damages the grooves." },
-      { "h2": "Deep cleaning" },
-      { "p": "When you buy a used record, or one of yours starts sounding noisy, it's time for a wet clean. Use a vinyl cleaning solution or distilled water with a few drops of isopropyl alcohol, plus a clean microfiber cloth. Wipe in circles, following the grooves, without getting the label wet. Let it dry completely standing upright before you put it away." },
-      { "p": "Avoid tap water, which leaves minerals behind, and household cleaners, which can damage the vinyl. If you get serious about collecting, a record cleaning machine is a good investment." },
-      { "h2": "How to store them" },
-      { "p": "Always upright, never lying flat or stacked: the weight of other records warps them over time. Don't cram them too tightly on the shelf, but don't let them lean either. Keep them away from direct sunlight, windows, heaters and speakers, which get warm." },
-      { "p": "Swap the original paper sleeves for anti-static inner sleeves, which don't scratch or shed fibers. A plastic outer sleeve protects the cover from wear and dust. One warning: don't keep the record inside the factory shrink wrap, because it can trap moisture and shrink in the heat." },
-      { "h2": "In short" },
-      { "p": "Hold it by the edge, brush it before you play it, clean the needle, store it upright and away from heat. Do that and your records will sound good for years, and if you ever sell them, they'll be worth more." }
+      {
+        "p": "A well-kept record can sound just as good fifty years from now. A poorly stored one can warp or fill up with noise in a few months. The good news is that taking care of them is simple and cheap: all it takes is a few habits and a couple of tools."
+      },
+      {
+        "h2": "How to hold a record"
+      },
+      {
+        "p": "Always hold the record by its edge and by the center label, never by the grooves. The oil on your fingers traps dust, and that dust is what you hear as clicks and pops. Slide it out of the sleeve gently, without dragging it, and put it back as soon as you're done listening."
+      },
+      {
+        "h2": "Everyday cleaning"
+      },
+      {
+        "p": "Before each play, run a carbon fiber anti-static brush over the record while it spins, from the inside out, and lift it at the end so you don't leave the dust at the edge. It takes ten seconds and makes a huge difference in the sound."
+      },
+      {
+        "p": "The needle gets dirty too. Clean it every so often with a small stylus brush, always from back to front, in the same direction the record turns. A dirty needle sounds bad and also damages the grooves."
+      },
+      {
+        "h2": "Deep cleaning"
+      },
+      {
+        "p": "When you buy a used record, or one of yours starts sounding noisy, it's time for a wet clean. Use a vinyl cleaning solution or distilled water with a few drops of isopropyl alcohol, plus a clean microfiber cloth. Wipe in circles, following the grooves, without getting the label wet. Let it dry completely standing upright before you put it away."
+      },
+      {
+        "p": "Avoid tap water, which leaves minerals behind, and household cleaners, which can damage the vinyl. If you get serious about collecting, a record cleaning machine is a good investment."
+      },
+      {
+        "h2": "How to store them"
+      },
+      {
+        "p": "Always upright, never lying flat or stacked: the weight of other records warps them over time. Don't cram them too tightly on the shelf, but don't let them lean either. Keep them away from direct sunlight, windows, heaters and speakers, which get warm."
+      },
+      {
+        "p": "Swap the original paper sleeves for anti-static inner sleeves, which don't scratch or shed fibers. A plastic outer sleeve protects the cover from wear and dust. One warning: don't keep the record inside the factory shrink wrap, because it can trap moisture and shrink in the heat."
+      },
+      {
+        "h2": "In short"
+      },
+      {
+        "p": "Hold it by the edge, brush it before you play it, clean the needle, store it upright and away from heat. Do that and your records will sound good for years, and if you ever sell them, they'll be worth more."
+      }
     ]
   },
   {
@@ -87,22 +189,54 @@
     "categoria": "Guides",
     "extracto": "What each piece of data on a record's listing means and why it matters when you buy.",
     "cuerpo": [
-      { "p": "Discogs is the biggest music database in existence, built by collectors around the world. Every record has a listing packed with data that looks like gibberish at first. Learning to read it helps you know what you're holding, what it's worth and whether you're being sold what they claim." },
-      { "h2": "Master and release" },
-      { "p": "The first thing is to understand the difference. A master groups every version of the same album. Each release is one specific edition: the original vinyl from one country, the 2015 reissue, the Japanese CD, the cassette. A famous album can have hundreds of releases, and they're not worth the same." },
-      { "p": "When you look up a record you own, don't settle for the first result. Open the master, go through the list of versions and filter by format, country and year until you find yours." },
-      { "h2": "Label and catalog number" },
-      { "p": "The label is the record company that released the edition, and the catalog number (Cat#) is the code that label assigned to it. You'll find it printed on the spine, the back cover or the record's center label. It's one of the most useful details for identifying an edition, because it changes between countries and between pressings." },
-      { "h2": "Format, country and year" },
-      { "p": "The format tells you exactly what it is: LP, 7\", 12\", EP, whether it's 180-gram, colored vinyl, a limited edition or a gatefold. The country is where it was manufactured, and the year is the year of that specific edition, not necessarily the year of the original album." },
-      { "h2": "The matrix" },
-      { "p": "The most important part for collectors is the identifiers section (Barcode and Other Identifiers). That's where you'll find the matrix or runout: the codes etched by hand or machine in the smooth area between the last groove and the label. Every pressing plant and every cut leaves a different mark." },
-      { "p": "If two records look identical from the outside, the matrix is what tells you which is the original and which is a repress. Check it in good light with the record tilted, and compare it letter by letter with the listing." },
-      { "h2": "The barcode" },
-      { "p": "Modern editions have a barcode, and it's the fastest way to find a listing. That's what the Vinilo Tracks identifier uses: you scan it with your camera and it shows you the matching editions. Records from before the eighties usually don't have one, so for those you'll need the catalog number and the matrix." },
-      { "h2": "Prices and community" },
-      { "p": "On every release you'll see how many people own it (Have) and how many are looking for it (Want). Lots of people want it and few have it: it's probably rare. You'll also see the sales history with the lowest, median and highest prices. The median is the most honest reference for knowing whether a price is fair." },
-      { "p": "Finally, read the notes and comments. That's where the community flags printing errors, differences between pressings and bootlegs. With a little practice, you'll be able to read any listing in a couple of minutes like a longtime collector." }
+      {
+        "p": "Discogs is the biggest music database in existence, built by collectors around the world. Every record has a listing packed with data that looks like gibberish at first. Learning to read it helps you know what you're holding, what it's worth and whether you're being sold what they claim."
+      },
+      {
+        "h2": "Master and release"
+      },
+      {
+        "p": "The first thing is to understand the difference. A master groups every version of the same album. Each release is one specific edition: the original vinyl from one country, the 2015 reissue, the Japanese CD, the cassette. A famous album can have hundreds of releases, and they're not worth the same."
+      },
+      {
+        "p": "When you look up a record you own, don't settle for the first result. Open the master, go through the list of versions and filter by format, country and year until you find yours."
+      },
+      {
+        "h2": "Label and catalog number"
+      },
+      {
+        "p": "The label is the record company that released the edition, and the catalog number (Cat#) is the code that label assigned to it. You'll find it printed on the spine, the back cover or the record's center label. It's one of the most useful details for identifying an edition, because it changes between countries and between pressings."
+      },
+      {
+        "h2": "Format, country and year"
+      },
+      {
+        "p": "The format tells you exactly what it is: LP, 7\", 12\", EP, whether it's 180-gram, colored vinyl, a limited edition or a gatefold. The country is where it was manufactured, and the year is the year of that specific edition, not necessarily the year of the original album."
+      },
+      {
+        "h2": "The matrix"
+      },
+      {
+        "p": "The most important part for collectors is the identifiers section (Barcode and Other Identifiers). That's where you'll find the matrix or runout: the codes etched by hand or machine in the smooth area between the last groove and the label. Every pressing plant and every cut leaves a different mark."
+      },
+      {
+        "p": "If two records look identical from the outside, the matrix is what tells you which is the original and which is a repress. Check it in good light with the record tilted, and compare it letter by letter with the listing."
+      },
+      {
+        "h2": "The barcode"
+      },
+      {
+        "p": "Modern editions have a barcode, and it's the fastest way to find a listing. That's what the Vinilo Tracks identifier uses: you scan it with your camera and it shows you the matching editions. Records from before the eighties usually don't have one, so for those you'll need the catalog number and the matrix."
+      },
+      {
+        "h2": "Prices and community"
+      },
+      {
+        "p": "On every release you'll see how many people own it (Have) and how many are looking for it (Want). Lots of people want it and few have it: it's probably rare. You'll also see the sales history with the lowest, median and highest prices. The median is the most honest reference for knowing whether a price is fair."
+      },
+      {
+        "p": "Finally, read the notes and comments. That's where the community flags printing errors, differences between pressings and bootlegs. With a little practice, you'll be able to read any listing in a couple of minutes like a longtime collector."
+      }
     ]
   },
   {
@@ -111,25 +245,114 @@
     "categoria": "Lists",
     "extracto": "Buying your first turntable? Here are five options that sound good, won't mistreat your records and don't require an engineering degree to hook up.",
     "cuerpo": [
-      { "p": "Turntable, record player, vinyl player: whatever you call it, the first one is the hardest to choose. There are hundreds of models, and many are all looks and bad sound. This list is short on purpose: five turntables we'd recommend to a friend who's just starting out." },
-      { "h2": "Three things before you choose" },
-      { "items": [
-        { "t": "Make sure it has a preamp", "d": "A turntable's signal is very weak. If it has a built-in phono preamp, you can plug it straight into regular powered speakers. If not, you'll need speakers with a phono input or a separate preamp." },
-        { "t": "Automatic or manual", "d": "Automatic: you press a button and the tonearm does everything. Manual: you lower the needle yourself. A manual model usually sounds better for the same price; an automatic is more convenient and safer if there are kids at home." },
-        { "t": "Watch out for suitcase players", "d": "Suitcase record players with built-in speakers are cheap and look cute, but many use needles and tonearms that wear down your records over time. For a collection you want to take care of, pick one from this list instead." }
-      ] },
-      { "h2": "The 5" },
-      { "items": [
-        { "t": "Audio-Technica AT-LP60X", "d": "The classic starter. Fully automatic, belt drive, with a built-in preamp and a replaceable needle. Plug it in, drop a record and you're done. It's the most affordable option on this list, and there's a Bluetooth version (AT-LP60XBT)." },
-        { "t": "Audio-Technica AT-LP70X", "d": "The step up from the LP60X. Also automatic, with a J-shaped tonearm and a stylus you can upgrade later. Around $250. Good for anyone who wants convenience but knows they're going to get hooked." },
-        { "t": "Sony PS-LX3BT", "d": "Automatic, with Bluetooth to send the sound to a wireless speaker or headphones. What Hi-Fi? magazine picked it this year as its best budget option for beginners. Ideal if you don't want cables." },
-        { "t": "U-Turn Orbit Basic", "d": "Manual, minimalist and made in the USA. Very easy to adjust and to upgrade over time. Heads up: the Basic version doesn't include a preamp, so you'll need speakers with a phono input or a separate preamp. Around $250." },
-        { "t": "Audio-Technica AT-LP120XUSB", "d": "Our favorite if your budget stretches. Direct drive, three speeds (33, 45 and 78), pitch control, a built-in preamp you can switch off and a USB output to digitize your records on your computer. Runs about $350 to $400 and will last you years." }
-      ] },
-      { "h2": "Our pick" },
-      { "p": "If you want the simplest option, get the AT-LP60X. If you already know vinyl is going to be a serious thing for you, save up a bit more and go for the AT-LP120XUSB: it's the one you'll be in the least hurry to replace." },
-      { "p": "And don't forget the speakers: a good turntable with bad speakers sounds bad. Our guide to speakers for turntables has options for every budget." },
-      { "p": "Prices are approximate US prices as of November 2026. They've moved around quite a bit this year, so check before you buy." }
+      {
+        "p": "Turntable, record player, vinyl player: whatever you call it, the first one is the hardest to choose. There are hundreds of models, and many are all looks and bad sound. This list is short on purpose: five turntables we'd recommend to a friend who's just starting out."
+      },
+      {
+        "h2": "Three things before you choose"
+      },
+      {
+        "items": [
+          {
+            "t": "Make sure it has a preamp",
+            "d": "A turntable's signal is very weak. If it has a built-in phono preamp, you can plug it straight into regular powered speakers. If not, you'll need speakers with a phono input or a separate preamp."
+          },
+          {
+            "t": "Automatic or manual",
+            "d": "Automatic: you press a button and the tonearm does everything. Manual: you lower the needle yourself. A manual model usually sounds better for the same price; an automatic is more convenient and safer if there are kids at home."
+          },
+          {
+            "t": "Watch out for suitcase players",
+            "d": "Suitcase record players with built-in speakers are cheap and look cute, but many use needles and tonearms that wear down your records over time. For a collection you want to take care of, pick one from this list instead."
+          }
+        ]
+      },
+      {
+        "h2": "The 5"
+      },
+      {
+        "productos": [
+          {
+            "marca": "Audio-Technica",
+            "modelo": "AT-LP60X",
+            "imagen": "/img/at-lp60x.jpg",
+            "etiqueta": "Easiest setup",
+            "specs": [
+              "Automatic",
+              "Belt drive",
+              "Built-in preamp",
+              "Bluetooth version"
+            ],
+            "d": "The classic starter. Fully automatic, belt drive, with a built-in preamp and a replaceable needle. Plug it in, drop a record and you're done. It's the most affordable option on this list, and there's a Bluetooth version (AT-LP60XBT).",
+            "amazon": "Audio-Technica AT-LP60X"
+          },
+          {
+            "marca": "Audio-Technica",
+            "modelo": "AT-LP70X",
+            "imagen": "/img/at-lp70x.jpg",
+            "precio": "~ $250",
+            "specs": [
+              "Automatic",
+              "J-shaped tonearm",
+              "Upgradable stylus"
+            ],
+            "d": "The step up from the LP60X. Also automatic, with a J-shaped tonearm and a stylus you can upgrade later. Around $250. Good for anyone who wants convenience but knows they're going to get hooked.",
+            "amazon": "Audio-Technica AT-LP70X"
+          },
+          {
+            "marca": "Sony",
+            "modelo": "PS-LX3BT",
+            "imagen": "/img/sony-ps-lx3bt.jpg",
+            "etiqueta": "No cables",
+            "specs": [
+              "Automatic",
+              "Bluetooth"
+            ],
+            "d": "Automatic, with Bluetooth to send the sound to a wireless speaker or headphones. What Hi-Fi? magazine picked it this year as its best budget option for beginners. Ideal if you don't want cables.",
+            "amazon": "Sony PS-LX3BT"
+          },
+          {
+            "marca": "U-Turn",
+            "modelo": "Orbit Basic",
+            "imagen": "/img/uturn-orbit-basic.jpg",
+            "precio": "~ $250",
+            "specs": [
+              "Manual",
+              "Made in the USA",
+              "No preamp"
+            ],
+            "d": "Manual, minimalist and made in the USA. Very easy to adjust and to upgrade over time. Heads up: the Basic version doesn't include a preamp, so you'll need speakers with a phono input or a separate preamp. Around $250.",
+            "amazon": "U-Turn Orbit Basic turntable"
+          },
+          {
+            "marca": "Audio-Technica",
+            "modelo": "AT-LP120XUSB",
+            "imagen": "/img/at-lp120xusb.jpg",
+            "etiqueta": "Our favorite",
+            "precio": "$350 – $400",
+            "specs": [
+              "Direct drive",
+              "33 · 45 · 78",
+              "Built-in preamp",
+              "USB"
+            ],
+            "d": "Our favorite if your budget stretches. Direct drive, three speeds (33, 45 and 78), pitch control, a built-in preamp you can switch off and a USB output to digitize your records on your computer. Runs about $350 to $400 and will last you years.",
+            "amazon": "Audio-Technica AT-LP120XUSB"
+          }
+        ]
+      },
+      {
+        "h2": "Our pick"
+      },
+      {
+        "p": "If you want the simplest option, get the AT-LP60X. If you already know vinyl is going to be a serious thing for you, save up a bit more and go for the AT-LP120XUSB: it's the one you'll be in the least hurry to replace."
+      },
+      {
+        "p": "And don't forget the speakers: a good turntable with bad speakers sounds bad. Our guide to speakers for turntables has options for every budget."
+      },
+      {
+        "p": "Prices are approximate US prices as of November 2026. They've moved around quite a bit this year, so check before you buy."
+      }
     ]
   },
   {
@@ -138,24 +361,112 @@
     "categoria": "Lists",
     "extracto": "You've got your first turntable, you've got a shelf, and now you want it to sound better. Five options between $550 and $1,800 that really make a difference.",
     "cuerpo": [
-      { "p": "This is the point where vinyl stops being a casual thing and becomes a hobby. The turntables on this list are manual, better built and come with better cartridges out of the box. The difference from a beginner model is audible: more detail, better separation between instruments and less background noise." },
-      { "h2": "What changes at this level" },
-      { "items": [
-        { "t": "Almost none include a preamp", "d": "At this price it's assumed you have an amplifier with a phono input or that you'll buy a separate preamp. Budget for that from the start." },
-        { "t": "The cartridge matters", "d": "The cartridge (the piece that holds the needle) is what reads the groove. Several of these come with well-regarded cartridges installed, like the Ortofon 2M Blue or the Rega Carbon, and that's already half the upgrade." },
-        { "t": "Everything is manual", "d": "You lower the tonearm and you lift it at the end of the side. It's part of the ritual, and fewer moving parts means less vibration." }
-      ] },
-      { "h2": "The 5" },
-      { "items": [
-        { "t": "Fluance RT85", "d": "The most direct way into serious sound. Belt drive, with an Ortofon 2M Blue cartridge already installed. It costs around $550, and at that price it's hard to find a better factory cartridge." },
-        { "t": "Rega Planar 1", "d": "For many, the definition of a first serious turntable. RB110 tonearm hand-assembled in England, Rega Carbon cartridge installed and zero hassle. Around $600, and it's been winning awards in its class for years." },
-        { "t": "Pro-Ject Debut Carbon EVO", "d": "Carbon fiber tonearm, three speeds and lots of color options. Around $600. The newer Debut EVO 2 improves the platter and power supply and runs between $700 and $800." },
-        { "t": "Audio-Technica AT-LP7X", "d": "Audio-Technica's most ambitious belt-drive turntable, around $1,000. For anyone who trusts the brand and wants to make the jump without switching camps." },
-        { "t": "Rega Planar 3 RS Edition", "d": "The top of this list and, for many critics, the best turntable you can buy at its price: What Hi-Fi? named it product of the year. It runs around $1,800. If you're only going to spend once, this is the one." }
-      ] },
-      { "h2": "Our pick" },
-      { "p": "The Rega Planar 1 is the safest buy for most people. If you want three speeds for your 78s, go Pro-Ject. And if the budget allows, the Planar 3 RS Edition is a turntable for life." },
-      { "p": "Prices are approximate US prices as of November 2026. They've moved around quite a bit this year, so check before you buy." }
+      {
+        "p": "This is the point where vinyl stops being a casual thing and becomes a hobby. The turntables on this list are manual, better built and come with better cartridges out of the box. The difference from a beginner model is audible: more detail, better separation between instruments and less background noise."
+      },
+      {
+        "h2": "What changes at this level"
+      },
+      {
+        "items": [
+          {
+            "t": "Almost none include a preamp",
+            "d": "At this price it's assumed you have an amplifier with a phono input or that you'll buy a separate preamp. Budget for that from the start."
+          },
+          {
+            "t": "The cartridge matters",
+            "d": "The cartridge (the piece that holds the needle) is what reads the groove. Several of these come with well-regarded cartridges installed, like the Ortofon 2M Blue or the Rega Carbon, and that's already half the upgrade."
+          },
+          {
+            "t": "Everything is manual",
+            "d": "You lower the tonearm and you lift it at the end of the side. It's part of the ritual, and fewer moving parts means less vibration."
+          }
+        ]
+      },
+      {
+        "h2": "The 5"
+      },
+      {
+        "productos": [
+          {
+            "marca": "Fluance",
+            "modelo": "RT85",
+            "imagen": "/img/fluance-rt85.jpg",
+            "precio": "~ $550",
+            "specs": [
+              "Manual",
+              "Belt drive",
+              "Ortofon 2M Blue"
+            ],
+            "d": "The most direct way into serious sound. Belt drive, with an Ortofon 2M Blue cartridge already installed. It costs around $550, and at that price it's hard to find a better factory cartridge.",
+            "amazon": "Fluance RT85"
+          },
+          {
+            "marca": "Rega",
+            "modelo": "Planar 1",
+            "imagen": "/img/rega-planar-1.jpg",
+            "etiqueta": "Safest buy",
+            "precio": "~ $600",
+            "specs": [
+              "RB110 tonearm",
+              "Rega Carbon cartridge",
+              "Assembled in England"
+            ],
+            "d": "For many, the definition of a first serious turntable. RB110 tonearm hand-assembled in England, Rega Carbon cartridge installed and zero hassle. Around $600, and it's been winning awards in its class for years.",
+            "amazon": "Rega Planar 1",
+            "ajuste": "cover"
+          },
+          {
+            "marca": "Pro-Ject",
+            "modelo": "Debut Carbon EVO",
+            "imagen": "/img/project-debut-carbon-evo.jpg",
+            "etiqueta": "Plays your 78s",
+            "precio": "~ $600",
+            "specs": [
+              "Carbon fiber tonearm",
+              "3 speeds",
+              "Lots of colors"
+            ],
+            "d": "Carbon fiber tonearm, three speeds and lots of color options. Around $600. The newer Debut EVO 2 improves the platter and power supply and runs between $700 and $800.",
+            "amazon": "Pro-Ject Debut Carbon EVO",
+            "ajuste": "cover"
+          },
+          {
+            "marca": "Audio-Technica",
+            "modelo": "AT-LP7X",
+            "imagen": "/img/at-lp7x.jpg",
+            "precio": "~ $1,000",
+            "specs": [
+              "Manual",
+              "Belt drive"
+            ],
+            "d": "Audio-Technica's most ambitious belt-drive turntable, around $1,000. For anyone who trusts the brand and wants to make the jump without switching camps.",
+            "amazon": "Audio-Technica AT-LP7X",
+            "ajuste": "cover"
+          },
+          {
+            "marca": "Rega",
+            "modelo": "Planar 3 RS",
+            "imagen": "/img/rega-planar-3-rs.jpg",
+            "etiqueta": "One for life",
+            "precio": "~ $1,800",
+            "specs": [
+              "What Hi-Fi? product of the year"
+            ],
+            "d": "The top of this list and, for many critics, the best turntable you can buy at its price: What Hi-Fi? named it product of the year. It runs around $1,800. If you're only going to spend once, this is the one.",
+            "amazon": "Rega Planar 3 RS Edition"
+          }
+        ]
+      },
+      {
+        "h2": "Our pick"
+      },
+      {
+        "p": "The Rega Planar 1 is the safest buy for most people. If you want three speeds for your 78s, go Pro-Ject. And if the budget allows, the Planar 3 RS Edition is a turntable for life."
+      },
+      {
+        "p": "Prices are approximate US prices as of November 2026. They've moved around quite a bit this year, so check before you buy."
+      }
     ]
   },
   {
@@ -164,25 +475,111 @@
     "categoria": "Lists",
     "extracto": "The Technics DJs swear by, the ones audiophiles hunt for and a Rega that plays in another league. Five turntables for when vinyl gets serious.",
     "cuerpo": [
-      { "p": "At this level it's not just about sounding good. It's about precision, build quality that lasts decades and gear that can take heavy use. We've split two worlds that sometimes get mixed up: the DJ, who needs control and durability, and the audiophile, who wants the most detail possible at home." },
-      { "h2": "DJ or audiophile" },
-      { "items": [
-        { "t": "For DJs", "d": "High-torque direct drive, instant start, pitch control and a chassis that can take knocks and speaker vibration in a club." },
-        { "t": "For listening at home", "d": "A motor that's as quiet and stable as possible, a precision tonearm and vibration isolation. They're almost always sold without a cartridge or preamp, since it's assumed you already have your own." }
-      ] },
-      { "h2": "The 5" },
-      { "items": [
-        { "t": "Technics SL-1200MK7 / SL-1210MK7", "d": "The DJ standard for decades, in its modern version with a coreless direct-drive motor. Around $1,300. Technics has already announced its successor, the SL-1210MKX, arriving in January 2027 with a dedicated ±4% pitch range." },
-        { "t": "Technics SL-1500CS", "d": "New in 2026. It takes the SL-1500C as a base and adds the ΔΣ-Drive (Delta Sigma) system from Technics' pricier models, which controls the motor to almost eliminate vibration. It's the entry point to Technics' high-end sound for home listening." },
-        { "t": "Technics SL-1200GR2", "d": "The first Technics with ΔΣ-Drive, back in 2023. It has the classic 1200 design but is built for audiophiles. Runs between $2,200 and $2,500." },
-        { "t": "Technics SL-1300G", "d": "A What Hi-Fi? 2026 award winner and one of the most praised turntables by critics in recent years. It launched at $3,299, and Technics now lists it higher in its US store. No cartridge or preamp included." },
-        { "t": "Rega Planar 6 RS Edition", "d": "Announced in March 2026, it takes the upgrades from the Planar 3 RS and pushes them one level higher. For anyone who wants the Rega sound, nimble and full of rhythm, in its most serious form." }
-      ] },
-      { "h2": "A collector's piece" },
-      { "p": "Technics closed out the SL-1200G line with a limited Master Edition: 1,200 units in silver and 1,210 in black worldwide, with gold details. It's less about using it and more for whoever wants to own a piece of history." },
-      { "h2": "Our pick" },
-      { "p": "If you're a DJ, the SL-1210MK7 is still the answer (or wait for the MKX). For listening at home, the SL-1200GR2 gives you most of what Technics' high end offers for a lot less money." },
-      { "p": "Prices are approximate US prices as of November 2026. They've moved around quite a bit this year, so check before you buy." }
+      {
+        "p": "At this level it's not just about sounding good. It's about precision, build quality that lasts decades and gear that can take heavy use. We've split two worlds that sometimes get mixed up: the DJ, who needs control and durability, and the audiophile, who wants the most detail possible at home."
+      },
+      {
+        "h2": "DJ or audiophile"
+      },
+      {
+        "items": [
+          {
+            "t": "For DJs",
+            "d": "High-torque direct drive, instant start, pitch control and a chassis that can take knocks and speaker vibration in a club."
+          },
+          {
+            "t": "For listening at home",
+            "d": "A motor that's as quiet and stable as possible, a precision tonearm and vibration isolation. They're almost always sold without a cartridge or preamp, since it's assumed you already have your own."
+          }
+        ]
+      },
+      {
+        "h2": "The 5"
+      },
+      {
+        "productos": [
+          {
+            "marca": "Technics",
+            "modelo": "SL-1200MK7",
+            "imagen": "/img/technics-sl-1200mk7.jpg",
+            "etiqueta": "For DJs",
+            "precio": "~ $1,300",
+            "specs": [
+              "Direct drive",
+              "Coreless motor",
+              "Successor in 2027"
+            ],
+            "d": "The DJ standard for decades, in its modern version with a coreless direct-drive motor. Around $1,300. Technics has already announced its successor, the SL-1210MKX, arriving in January 2027 with a dedicated ±4% pitch range.",
+            "amazon": "Technics SL-1200MK7",
+            "ajuste": "cover"
+          },
+          {
+            "marca": "Technics",
+            "modelo": "SL-1500CS",
+            "imagen": "/img/technics-sl-1500cs.jpg",
+            "etiqueta": "New in 2026",
+            "specs": [
+              "ΔΣ-Drive",
+              "For home listening"
+            ],
+            "d": "New in 2026. It takes the SL-1500C as a base and adds the ΔΣ-Drive (Delta Sigma) system from Technics' pricier models, which controls the motor to almost eliminate vibration. It's the entry point to Technics' high-end sound for home listening.",
+            "amazon": "Technics SL-1500CS",
+            "ajuste": "cover"
+          },
+          {
+            "marca": "Technics",
+            "modelo": "SL-1200GR2",
+            "imagen": "/img/technics-sl-1200gr2.jpg",
+            "etiqueta": "Our pick for home",
+            "precio": "$2,200 – $2,500",
+            "specs": [
+              "ΔΣ-Drive",
+              "Classic 1200 design"
+            ],
+            "d": "The first Technics with ΔΣ-Drive, back in 2023. It has the classic 1200 design but is built for audiophiles. Runs between $2,200 and $2,500.",
+            "amazon": "Technics SL-1200GR2"
+          },
+          {
+            "marca": "Technics",
+            "modelo": "SL-1300G",
+            "imagen": "/img/technics-sl-1300g.jpg",
+            "precio": "from $3,299",
+            "specs": [
+              "What Hi-Fi? 2026 award",
+              "No cartridge or preamp"
+            ],
+            "d": "A What Hi-Fi? 2026 award winner and one of the most praised turntables by critics in recent years. It launched at $3,299, and Technics now lists it higher in its US store. No cartridge or preamp included.",
+            "amazon": "Technics SL-1300G",
+            "ajuste": "cover"
+          },
+          {
+            "marca": "Rega",
+            "modelo": "Planar 6 RS",
+            "imagen": "/img/rega-planar-6-rs.jpg",
+            "etiqueta": "New in 2026",
+            "specs": [
+              "Planar 3 RS upgrades, one level up"
+            ],
+            "d": "Announced in March 2026, it takes the upgrades from the Planar 3 RS and pushes them one level higher. For anyone who wants the Rega sound, nimble and full of rhythm, in its most serious form.",
+            "amazon": "Rega Planar 6 RS"
+          }
+        ]
+      },
+      {
+        "h2": "A collector's piece"
+      },
+      {
+        "p": "Technics closed out the SL-1200G line with a limited Master Edition: 1,200 units in silver and 1,210 in black worldwide, with gold details. It's less about using it and more for whoever wants to own a piece of history."
+      },
+      {
+        "h2": "Our pick"
+      },
+      {
+        "p": "If you're a DJ, the SL-1210MK7 is still the answer (or wait for the MKX). For listening at home, the SL-1200GR2 gives you most of what Technics' high end offers for a lot less money."
+      },
+      {
+        "p": "Prices are approximate US prices as of November 2026. They've moved around quite a bit this year, so check before you buy."
+      }
     ]
   },
   {
@@ -191,24 +588,110 @@
     "categoria": "Lists",
     "extracto": "The turntable is only half the sound. Five pairs of powered speakers, from budget to high end, and how to tell if you need a preamp.",
     "cuerpo": [
-      { "p": "A lot of people spend everything on the turntable and plug it into whatever's lying around. Mistake. Speakers shape how your collection sounds as much as the turntable does, or more. The good news is that today there are powered speakers that don't need any extra gear: plug them in and you're set." },
-      { "h2": "First: do you need a preamp?" },
-      { "items": [
-        { "t": "Your turntable has a preamp", "d": "You can use any powered speakers with an RCA or aux input. Switch on the turntable's preamp and connect." },
-        { "t": "Your turntable has no preamp", "d": "You'll need speakers with a phono input (they're labeled PHONO and have a screw terminal for the ground wire) or a separate preamp between the turntable and the speakers." },
-        { "t": "The ground wire", "d": "If you hear a low hum, it's almost always a loose ground wire. Screw it onto the phono input." }
-      ] },
-      { "h2": "The 5" },
-      { "items": [
-        { "t": "Edifier R1280T / R1280DB", "d": "The budget pick everyone recommends, and for good reason. Wood cabinets, good sound for the price and two RCA inputs. The R1280DB adds Bluetooth and digital inputs. No phono input." },
-        { "t": "Kanto YU4", "d": "Refreshed in 2026, in five colors. They have a turntable input, so they work even if your turntable has no preamp. The powered pair runs around $450." },
-        { "t": "Klipsch R-51PM", "d": "A phono preamp you can switch on or off, a ground screw and Bluetooth. Klipsch's sound is lively with lots of presence, great for rock." },
-        { "t": "Audioengine A5+", "d": "A classic for desks and medium-sized rooms: clean sound with good body. No phono input, so you'll need a turntable with a preamp. The wireless version runs around $600." },
-        { "t": "Klipsch The Fives", "d": "Phono input, HDMI for the TV and a big sound with a retro look. The original version runs about $700 to $800. In 2026 Klipsch released The Fives II, more fully featured, at around $1,400." }
-      ] },
-      { "h2": "Our pick" },
-      { "p": "To start out, a pair of Edifier R1280DB with a turntable that has a preamp is the cheapest combo that genuinely sounds good. If your turntable doesn't have a preamp, the Kanto YU4 or the Klipsch R-51PM save you from buying an extra box." },
-      { "p": "Prices are approximate US prices as of November 2026. They've moved around quite a bit this year, so check before you buy." }
+      {
+        "p": "A lot of people spend everything on the turntable and plug it into whatever's lying around. Mistake. Speakers shape how your collection sounds as much as the turntable does, or more. The good news is that today there are powered speakers that don't need any extra gear: plug them in and you're set."
+      },
+      {
+        "h2": "First: do you need a preamp?"
+      },
+      {
+        "items": [
+          {
+            "t": "Your turntable has a preamp",
+            "d": "You can use any powered speakers with an RCA or aux input. Switch on the turntable's preamp and connect."
+          },
+          {
+            "t": "Your turntable has no preamp",
+            "d": "You'll need speakers with a phono input (they're labeled PHONO and have a screw terminal for the ground wire) or a separate preamp between the turntable and the speakers."
+          },
+          {
+            "t": "The ground wire",
+            "d": "If you hear a low hum, it's almost always a loose ground wire. Screw it onto the phono input."
+          }
+        ]
+      },
+      {
+        "h2": "The 5"
+      },
+      {
+        "productos": [
+          {
+            "marca": "Edifier",
+            "modelo": "R1280DB",
+            "imagen": "/img/edifier-r1280db.jpg",
+            "etiqueta": "Budget pick",
+            "specs": [
+              "Wood cabinets",
+              "2 RCA inputs",
+              "Bluetooth (DB)",
+              "No phono input"
+            ],
+            "d": "The budget pick everyone recommends, and for good reason. Wood cabinets, good sound for the price and two RCA inputs. The R1280DB adds Bluetooth and digital inputs. No phono input.",
+            "amazon": "Edifier R1280DB"
+          },
+          {
+            "marca": "Kanto",
+            "modelo": "YU4",
+            "imagen": "/img/kanto-yu4.jpg",
+            "etiqueta": "No extra preamp",
+            "precio": "~ $450",
+            "specs": [
+              "Phono input",
+              "5 colors"
+            ],
+            "d": "Refreshed in 2026, in five colors. They have a turntable input, so they work even if your turntable has no preamp. The powered pair runs around $450.",
+            "amazon": "Kanto YU4 powered speakers"
+          },
+          {
+            "marca": "Klipsch",
+            "modelo": "R-51PM",
+            "imagen": "/img/klipsch-r51pm.jpg",
+            "etiqueta": "Great for rock",
+            "specs": [
+              "Phono preamp",
+              "Ground screw",
+              "Bluetooth"
+            ],
+            "d": "A phono preamp you can switch on or off, a ground screw and Bluetooth. Klipsch's sound is lively with lots of presence, great for rock.",
+            "amazon": "Klipsch R-51PM"
+          },
+          {
+            "marca": "Audioengine",
+            "modelo": "A5+",
+            "imagen": "/img/audioengine-a5plus.jpg",
+            "precio": "~ $600",
+            "specs": [
+              "No phono input",
+              "Medium rooms",
+              "Wireless version"
+            ],
+            "d": "A classic for desks and medium-sized rooms: clean sound with good body. No phono input, so you'll need a turntable with a preamp. The wireless version runs around $600.",
+            "amazon": "Audioengine A5+ Wireless"
+          },
+          {
+            "marca": "Klipsch",
+            "modelo": "The Fives",
+            "imagen": "/img/klipsch-the-fives.jpg",
+            "precio": "$700 – $800",
+            "specs": [
+              "Phono input",
+              "HDMI",
+              "Retro look"
+            ],
+            "d": "Phono input, HDMI for the TV and a big sound with a retro look. The original version runs about $700 to $800. In 2026 Klipsch released The Fives II, more fully featured, at around $1,400.",
+            "amazon": "Klipsch The Fives"
+          }
+        ]
+      },
+      {
+        "h2": "Our pick"
+      },
+      {
+        "p": "To start out, a pair of Edifier R1280DB with a turntable that has a preamp is the cheapest combo that genuinely sounds good. If your turntable doesn't have a preamp, the Kanto YU4 or the Klipsch R-51PM save you from buying an extra box."
+      },
+      {
+        "p": "Prices are approximate US prices as of November 2026. They've moved around quite a bit this year, so check before you buy."
+      }
     ]
   },
   {
@@ -217,29 +700,64 @@
     "categoria": "Guides",
     "extracto": "Swap meets, record stores and Marketplace have a bit of everything. These are the signs that tell you which edition is in front of you so you don't pay original prices for a copy.",
     "cuerpo": [
-      { "p": "Buying used vinyl is one of the most fun parts of collecting, but it's also where it's easiest to get ripped off. The same album can have dozens of editions, and the price gap between a period pressing and a reissue can be huge. Here are the signs we check before paying." },
-      { "h2": "What to check" },
-      { "items": [
-        { "t": "The catalog number", "d": "It's on the spine, the back cover and the record's label. It's the quickest way to pin down the edition. Look it up on Discogs or in the Vinilo Tracks identifier." },
-        { "t": "The matrix (runout)", "d": "It's what's etched in the smooth area between the last song and the label. Those letters and numbers change from pressing to pressing and are the record's fingerprint. Compare them with what's on the edition's listing." },
-        { "t": "The barcode", "d": "Barcodes started showing up on records in the late seventies and became common in the eighties. A record that claims to be from 1970 with a barcode printed on the cover is almost certainly a reissue." },
-        { "t": "The label", "d": "Every record company changed its label design over the years. If the label design doesn't match the year you're being told, be suspicious." },
-        { "t": "The fine print", "d": "Phrases like \"Made in EU,\" web addresses or modern label logos give away a reissue, no matter how identical the cover is to the original." }
-      ] },
-      { "h2": "Signs of a bootleg" },
-      { "lista": [
-        "A blurry cover or washed-out colors, like it was scanned.",
-        "Very thin cardboard or paper and poor printing on the label.",
-        "A blank matrix, or one written by hand with no label information.",
-        "A label you can't find anywhere, or one that never had the rights to the artist.",
-        "Colored vinyl editions of albums that were never officially released that way.",
-        "A rare, expensive record, new and sealed, at a bargain price."
-      ] },
-      { "h2": "What tells you nothing" },
-      { "p": "\"180 grams\" doesn't mean it's better or original: plenty of reissues and plenty of bootlegs brag about that weight. And being sealed doesn't guarantee anything either; some records get resealed." },
-      { "h2": "Use the identifier" },
-      { "p": "In the Identify section of Vinilo Tracks you can scan the barcode with your phone's camera or type the catalog number, and it tells you which edition it is, how rare it is and what price range it sells in. Do it before you pay, not after." },
-      { "p": "And one golden rule: if the seller won't let you check the record calmly, that's your first warning." }
+      {
+        "p": "Buying used vinyl is one of the most fun parts of collecting, but it's also where it's easiest to get ripped off. The same album can have dozens of editions, and the price gap between a period pressing and a reissue can be huge. Here are the signs we check before paying."
+      },
+      {
+        "h2": "What to check"
+      },
+      {
+        "items": [
+          {
+            "t": "The catalog number",
+            "d": "It's on the spine, the back cover and the record's label. It's the quickest way to pin down the edition. Look it up on Discogs or in the Vinilo Tracks identifier."
+          },
+          {
+            "t": "The matrix (runout)",
+            "d": "It's what's etched in the smooth area between the last song and the label. Those letters and numbers change from pressing to pressing and are the record's fingerprint. Compare them with what's on the edition's listing."
+          },
+          {
+            "t": "The barcode",
+            "d": "Barcodes started showing up on records in the late seventies and became common in the eighties. A record that claims to be from 1970 with a barcode printed on the cover is almost certainly a reissue."
+          },
+          {
+            "t": "The label",
+            "d": "Every record company changed its label design over the years. If the label design doesn't match the year you're being told, be suspicious."
+          },
+          {
+            "t": "The fine print",
+            "d": "Phrases like \"Made in EU,\" web addresses or modern label logos give away a reissue, no matter how identical the cover is to the original."
+          }
+        ]
+      },
+      {
+        "h2": "Signs of a bootleg"
+      },
+      {
+        "lista": [
+          "A blurry cover or washed-out colors, like it was scanned.",
+          "Very thin cardboard or paper and poor printing on the label.",
+          "A blank matrix, or one written by hand with no label information.",
+          "A label you can't find anywhere, or one that never had the rights to the artist.",
+          "Colored vinyl editions of albums that were never officially released that way.",
+          "A rare, expensive record, new and sealed, at a bargain price."
+        ]
+      },
+      {
+        "h2": "What tells you nothing"
+      },
+      {
+        "p": "\"180 grams\" doesn't mean it's better or original: plenty of reissues and plenty of bootlegs brag about that weight. And being sealed doesn't guarantee anything either; some records get resealed."
+      },
+      {
+        "h2": "Use the identifier"
+      },
+      {
+        "p": "In the Identify section of Vinilo Tracks you can scan the barcode with your phone's camera or type the catalog number, and it tells you which edition it is, how rare it is and what price range it sells in. Do it before you pay, not after."
+      },
+      {
+        "p": "And one golden rule: if the seller won't let you check the record calmly, that's your first warning."
+      }
     ]
   }
 ]

@@ -356,9 +356,16 @@ async function enviarPagina(req, res, archivo, status = 200) {
     if (!html) {
       html = fs.readFileSync(path.join(__dirname, "public", archivo), "utf8")
         .replace(/((?:src|href)="\/(?:js|css)\/[^"?]+\.(?:js|css))"/g, `$1?v=${VERSION}"`);
-      if (lang === "en") html = idioma.traducirHtml(html);
+      html = lang === "en" ? idioma.traducirHtml(html) : idioma.bloquesEs(html);
       if (EN_PRODUCCION) paginasListas.set(clave, html); // en tu compu se relee siempre, para ver tus cambios
     }
+    /* un agente de IA puede pedir la página en Markdown (Accept: text/markdown): es más corta y fácil de leer */
+    res.vary("Accept");
+    if (status === 200 && req.accepts(["text/html", "text/markdown"]) === "text/markdown") {
+      const md = await seo.markdown(req, archivo);
+      if (md) return res.status(md.status || 200).type("text/markdown; charset=utf-8").send(md.texto);
+    }
+    if (req.path === "/" || req.path === "/en") res.set("Link", `<${seo.SITIO}/llms.txt>; rel="describedby"; type="text/plain", <${seo.SITIO}/sitemap.xml>; rel="sitemap"; type="application/xml"`);
     const listo = await seo.preparar(req, archivo, html, status);
     res.set("Cache-Control", "no-cache");
     res.status(listo.status).type("html").send(lang === "en" ? idioma.enlacesEn(listo.html) : listo.html);
@@ -383,6 +390,9 @@ rutaDoble("/vinilo/:id", "vinilo.html");
 rutaDoble("/wishlist", "wishlist.html");
 rutaDoble("/identificar", "identificar.html");
 rutaDoble("/about", "about.html");
+rutaDoble("/terminos", "terminos.html");
+rutaDoble("/acordes", "acordes.html");
+rutaDoble("/acordes/:slug", "acordes.html");
 rutaDoble("/auth/callback", "auth-callback.html");
 
 app.use(express.static(path.join(__dirname, "public"), {
