@@ -17,6 +17,7 @@
    ========================================================= */
 const fs = require("fs");
 const path = require("path");
+const idioma = require("./idioma");
 
 module.exports = function crearSeo({ raiz, obtenerFicha, tokenListo }) {
   const SITIO = (process.env.SITE_URL || "https://vinilotracks.com").replace(/\/+$/, "");
@@ -38,15 +39,23 @@ module.exports = function crearSeo({ raiz, obtenerFicha, tokenListo }) {
     } catch { return defecto; }
   }
   const porFecha = l => [...l].sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
-  const resenas = () => porFecha(leerJSON("public/contenido/resenas.json", []));
-  const noticias = () => porFecha(leerJSON("public/contenido/noticias.json", []));
+  /* en inglés: public/contenido/en/. Si una reseña todavía no tiene versión en inglés, sale la de español. */
+  function conIngles(archivo, lang) {
+    const es = leerJSON(`public/contenido/${archivo}`, []);
+    if (lang !== "en") return porFecha(es);
+    const en = new Map(leerJSON(`public/contenido/en/${archivo}`, []).map(x => [x.slug, x]));
+    return porFecha(es.map(x => en.get(x.slug) ? { ...x, ...en.get(x.slug), _en: true } : x));
+  }
+  const resenas = (lang = "es") => conIngles("resenas.json", lang);
+  const noticias = (lang = "es") => conIngles("noticias.json", lang);
   const imagenes = () => leerJSON("data/imagenes.json", {});
 
   /* ---------- utilidades ---------- */
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const abs = u => !u ? "" : /^https?:\/\//.test(u) ? u : SITIO + (u.startsWith("/") ? u : "/" + u);
   const recortar = (s, n = 158) => { s = String(s || "").replace(/\s+/g, " ").trim(); return s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…"; };
-  const fecha = iso => { try { return new Date(iso + "T12:00:00").toLocaleDateString("es-MX", { day: "numeric", month: "short", year: "numeric" }).replace(".", ""); } catch { return iso; } };
+  const fecha = (iso, lang = "es") => { try { return new Date(iso + "T12:00:00").toLocaleDateString(lang === "en" ? "en-US" : "es-MX", { day: "numeric", month: "short", year: "numeric" }).replace(".", ""); } catch { return iso; } };
+  const tx = (lang, es, en) => (lang === "en" ? en : es);
   const fechaISO = iso => /^\d{4}-\d{2}-\d{2}$/.test(iso || "") ? `${iso}T12:00:00-08:00` : iso;
   const ld = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
   const palabrasDe = bloques => (bloques || []).map(b => b.p || b.h2 || b.cita || (b.lista || []).join(" ") || (b.items || []).map(i => `${i.t} ${i.d}`).join(" ")).join(" ").split(/\s+/).filter(Boolean).length;
@@ -90,46 +99,46 @@ module.exports = function crearSeo({ raiz, obtenerFicha, tokenListo }) {
   ).join("");
 
   const SIZES_TARJETA = "(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw";
-  const tarjetaResena = r => `
+  const tarjetaResena = (r, lang = "es") => `
     <article class="card">
       <a class="card-link" href="/resenas/${esc(r.slug)}">
-        <div class="cover">${img(r.portada, `Portada del disco ${r.titulo} de ${r.artista}`, { sizes: SIZES_TARJETA })}<span class="score"><span class="sr-only">Calificación: </span>${Number(r.calificacion).toFixed(1)}<span class="sr-only"> de 10</span></span></div>
+        <div class="cover">${img(r.portada, tx(lang, `Portada del disco ${r.titulo} de ${r.artista}`, `Album cover of ${r.titulo} by ${r.artista}`), { sizes: SIZES_TARJETA })}<span class="score"><span class="sr-only">${tx(lang, "Calificación: ", "Score: ")}</span>${Number(r.calificacion).toFixed(1)}<span class="sr-only">${tx(lang, " de 10", " out of 10")}</span></span></div>
         <span class="meta">${esc(r.anio)} · ${esc(r.pais)} · ${esc(r.estilo)}</span>
         <h3>${esc(r.artista)} — ${esc(r.titulo)}</h3>
         <p>${esc(r.extracto)}</p>
-        <span class="read" aria-hidden="true">Leer reseña →</span>
+        <span class="read" aria-hidden="true">${tx(lang, "Leer reseña →", "Read review →")}</span>
       </a>
     </article>`;
-  const tarjetaNoticia = n => `
+  const tarjetaNoticia = (n, lang = "es") => `
     <article class="post">
       <a class="card-link" href="/noticias/${esc(n.slug)}">
         <div class="post-img">${img(n.imagen, "", { sizes: SIZES_TARJETA })}</div>
         <div class="post-txt">
-          <span class="meta">${esc(n.categoria)} · <time datetime="${esc(n.fecha)}">${fecha(n.fecha)}</time></span>
+          <span class="meta">${esc(n.categoria)} · <time datetime="${esc(n.fecha)}">${fecha(n.fecha, lang)}</time></span>
           <h3>${esc(n.titulo)}</h3>
           <p>${esc(n.extracto)}</p>
-          <span class="read" aria-hidden="true">Leer nota →</span>
+          <span class="read" aria-hidden="true">${tx(lang, "Leer nota →", "Read story →")}</span>
         </div>
       </a>
     </article>`;
 
-  function htmlResena(r, lista) {
+  function htmlResena(r, lista, lang = "es") {
     const minutos = Math.max(1, Math.round(palabrasDe(r.cuerpo) / 200));
     return `
     <article class="review" data-ssr>
       <div class="wrap review-hero">
         <div class="review-cover">
-          ${img(r.portada, `Portada del disco ${r.titulo} de ${r.artista}`, { sizes: "(max-width: 900px) 92vw, 42vw", prioridad: true })}
+          ${img(r.portada, tx(lang, `Portada del disco ${r.titulo} de ${r.artista}`, `Album cover of ${r.titulo} by ${r.artista}`), { sizes: "(max-width: 900px) 92vw, 42vw", prioridad: true })}
         </div>
         <div class="review-head">
-          <a class="crumb mono" href="/resenas">← Reseñas</a>
+          <a class="crumb mono" href="/resenas">← ${tx(lang, "Reseñas", "Reviews")}</a>
           <span class="eyebrow">${esc(r.estilo)} · ${esc(r.anio)} · ${esc(r.pais)}</span>
           <h1>${esc(r.titulo)}</h1>
           <p class="review-artist">${esc(r.artista)}</p>
-          <div class="review-score" role="img" aria-label="Calificación: ${Number(r.calificacion).toFixed(1)} de 10"><b aria-hidden="true">${Number(r.calificacion).toFixed(1)}</b><span class="mono" aria-hidden="true">/ 10</span></div>
+          <div class="review-score" role="img" aria-label="${tx(lang, "Calificación", "Score")}: ${Number(r.calificacion).toFixed(1)} ${tx(lang, "de", "out of")} 10"><b aria-hidden="true">${Number(r.calificacion).toFixed(1)}</b><span class="mono" aria-hidden="true">/ 10</span></div>
           <p class="review-lede">${esc(r.extracto)}</p>
-          <div class="review-meta mono">${esc(r.autor)} · <time datetime="${esc(r.fecha)}">${fecha(r.fecha)}</time> · ${minutos} min de lectura</div>
-          <div class="review-actions" id="acciones" aria-live="polite"><span class="mono muted">Buscando el vinilo en Discogs…</span></div>
+          <div class="review-meta mono">${esc(r.autor)} · <time datetime="${esc(r.fecha)}">${fecha(r.fecha, lang)}</time> · ${minutos} ${tx(lang, "min de lectura", "min read")}</div>
+          <div class="review-actions" id="acciones" aria-live="polite"><span class="mono muted">${tx(lang, "Buscando el vinilo en Discogs…", "Looking for the record on Discogs…")}</span></div>
         </div>
       </div>
 
@@ -143,22 +152,22 @@ module.exports = function crearSeo({ raiz, obtenerFicha, tokenListo }) {
     </article>
 
     <section class="wrap more-section" aria-labelledby="mas-resenas">
-      <div class="head head-sm"><h2 id="mas-resenas">Más reseñas</h2><a class="pill" href="/resenas">Ver todas</a></div>
-      <div class="grid">${lista.filter(x => x.slug !== r.slug).slice(0, 3).map(tarjetaResena).join("")}</div>
+      <div class="head head-sm"><h2 id="mas-resenas">${tx(lang, "Más reseñas", "More reviews")}</h2><a class="pill" href="/resenas">${tx(lang, "Ver todas", "See all")}</a></div>
+      <div class="grid">${lista.filter(x => x.slug !== r.slug).slice(0, 3).map(x => tarjetaResena(x, lang)).join("")}</div>
     </section>`;
   }
 
-  function htmlNoticia(n, lista) {
+  function htmlNoticia(n, lista, lang = "es") {
     return `
     <article class="article" data-ssr>
       <div class="hero-bleed">
         <div class="article-hero">
           ${img(n.imagen, "", { sizes: "100vw", prioridad: true })}
           <div class="article-hero-txt">
-            <a class="crumb mono" href="/noticias">← Blog &amp; Noticias</a>
+            <a class="crumb mono" href="/noticias">← Blog &amp; ${tx(lang, "Noticias", "News")}</a>
             <span class="eyebrow">${esc(n.categoria)}</span>
             <h1>${esc(n.titulo)}</h1>
-            <div class="mono">${esc(n.autor)} · <time datetime="${esc(n.fecha)}">${fecha(n.fecha)}</time></div>
+            <div class="mono">${esc(n.autor)} · <time datetime="${esc(n.fecha)}">${fecha(n.fecha, lang)}</time></div>
           </div>
         </div>
       </div>
@@ -168,8 +177,8 @@ module.exports = function crearSeo({ raiz, obtenerFicha, tokenListo }) {
       </div>
     </article>
     <section class="wrap more-section" aria-labelledby="sigue-leyendo">
-      <div class="head head-sm"><h2 id="sigue-leyendo">Sigue leyendo</h2><a class="pill" href="/noticias">Todas las notas</a></div>
-      <div class="news-grid">${lista.filter(x => x.slug !== n.slug).slice(0, 3).map(tarjetaNoticia).join("")}</div>
+      <div class="head head-sm"><h2 id="sigue-leyendo">${tx(lang, "Sigue leyendo", "Keep reading")}</h2><a class="pill" href="/noticias">${tx(lang, "Todas las notas", "All stories")}</a></div>
+      <div class="news-grid">${lista.filter(x => x.slug !== n.slug).slice(0, 3).map(x => tarjetaNoticia(x, lang)).join("")}</div>
     </section>`;
   }
 
@@ -180,7 +189,7 @@ module.exports = function crearSeo({ raiz, obtenerFicha, tokenListo }) {
     description: "Revista digital de vinilo y música en español, curada desde Los Angeles.",
     ...(process.env.REDES ? { sameAs: process.env.REDES.split(",").map(s => s.trim()).filter(Boolean) } : {})
   };
-  const WEB = { "@type": "WebSite", "@id": SITIO + "/#web", name: MARCA, url: SITIO + "/", inLanguage: "es", publisher: { "@id": SITIO + "/#org" } };
+  const WEB = { "@type": "WebSite", "@id": SITIO + "/#web", name: MARCA, url: SITIO + "/", inLanguage: ["es", "en"], publisher: { "@id": SITIO + "/#org" } };
   const migas = items => ({
     "@type": "BreadcrumbList",
     itemListElement: items.map(([nombre, url], i) => ({ "@type": "ListItem", position: i + 1, name: nombre, item: abs(url) }))
@@ -224,29 +233,64 @@ module.exports = function crearSeo({ raiz, obtenerFicha, tokenListo }) {
     "/auth/callback": { titulo: "Entrando · Vinilo Tracks", desc: "Iniciando sesión.", noindex: true }
   };
 
+  /* los mismos metadatos, para las páginas /en */
+  const ESTATICAS_EN = {
+    "/": {
+      titulo: "Vinilo Tracks · Rock en Español on Vinyl: Reviews, Guides and Record Finder",
+      desc: "A vinyl magazine for Spanish-language music: album reviews, collector guides and a curated record finder for rock en español, pop and alternative from Mexico, Argentina, Spain and Latin America."
+    },
+    "/resenas": {
+      titulo: "Rock en Español Album and Vinyl Reviews · Vinilo Tracks",
+      desc: "Reviews of rock, pop and alternative albums sung in Spanish: the sound, the songs, the vinyl edition and an honest score. From Pescado Rabioso to Odisseo.",
+      migas: [["Home", "/"], ["Reviews", "/resenas"]]
+    },
+    "/noticias": {
+      titulo: "Vinyl Blog: Guides, Lists and News · Vinilo Tracks",
+      desc: "Guides for vinyl collectors, lists of essential Spanish-language records and news: how to start your collection, how to clean records and how to read a Discogs listing.",
+      migas: [["Home", "/"], ["Blog & News", "/noticias"]]
+    },
+    "/identificar": {
+      titulo: "Identify Your Vinyl, CD or Cassette: Edition, Rarity and Value · Vinilo Tracks",
+      desc: "Scan the barcode or type the catalog number of your record and find out which edition it is, whether it's rare and what it's worth. Free, for vinyl, CDs and cassettes.",
+      migas: [["Home", "/"], ["Record identifier", "/identificar"]]
+    },
+    "/about": {
+      titulo: "About Vinilo Tracks: a Vinyl Magazine for Spanish-Language Music",
+      desc: "What Vinilo Tracks is, who's behind it and how we curate: rock, pop and alternative music in Spanish, from Los Angeles, for collectors and patient listeners.",
+      migas: [["Home", "/"], ["About", "/about"]]
+    },
+    "/wishlist": { titulo: "Your wishlist · Vinilo Tracks", desc: "The records you want to find." },
+    "/auth/callback": { titulo: "Signing in · Vinilo Tracks", desc: "Signing you in." }
+  };
+
   async function metaDe(req, archivo, status) {
-    const ruta = req.path.replace(/\/+$/, "") || "/";
-    const base = { url: ruta, imagen: OG_DEFAULT, tipo: "website", ld: [], status, contenido: null };
+    const lang = idioma.esIngles(req.path) ? "en" : "es";
+    const ruta = idioma.sinPrefijo(req.path.replace(/\/+$/, "") || "/");
+    const L = u => idioma.conPrefijo(u, lang);                 // link en el idioma de la página
+    const migasL = items => migas(items.map(([n, u]) => [n, L(u)]));
+    const base = { url: ruta, imagen: OG_DEFAULT, tipo: "website", ld: [], status, contenido: null, lang };
 
     if (status === 404 || archivo === "404.html")
-      return { ...base, titulo: "Página no encontrada · Vinilo Tracks", desc: "Esta página no existe o se movió.", noindex: true, url: null, status: 404 };
+      return { ...base, titulo: tx(lang, "Página no encontrada · Vinilo Tracks", "Page not found · Vinilo Tracks"), desc: tx(lang, "Esta página no existe o se movió.", "This page doesn't exist or has moved."), noindex: true, url: null, status: 404 };
 
     if (archivo === "resena.html") {
-      const lista = resenas();
+      const lista = resenas(lang);
       const slug = decodeURIComponent(ruta.split("/").pop());
       const r = lista.find(x => x.slug === slug);
       if (!r) return metaDe(req, "404.html", 404);
+      const enIngles = lang === "en" && r._en;
       return {
         ...base, tipo: "article", imagen: r.portada,
-        titulo: `${r.artista} – ${r.titulo} (${r.anio}): reseña del disco · Vinilo Tracks`,
+        titulo: enIngles ? `${r.artista} – ${r.titulo} (${r.anio}): Album Review · Vinilo Tracks` : `${r.artista} – ${r.titulo} (${r.anio}): reseña del disco · Vinilo Tracks`,
         desc: recortar(r.extracto),
-        articulo: { publicado: r.fecha, seccion: "Reseñas", autor: r.autor, tags: [r.artista, r.titulo, r.genero, r.estilo].filter(Boolean) },
-        contenido: htmlResena(r, lista),
+        articulo: { publicado: r.fecha, seccion: tx(lang, "Reseñas", "Reviews"), autor: r.autor, tags: [r.artista, r.titulo, r.genero, r.estilo].filter(Boolean) },
+        contenido: htmlResena(r, lista, lang),
         precarga: r.portada,
+        sinTraducir: lang === "en" && !r._en,
         ld: [
           {
-            "@type": "Review", "@id": abs(ruta) + "#review", url: abs(ruta), inLanguage: "es",
-            name: `Reseña de ${r.titulo} de ${r.artista}`, headline: `${r.artista} – ${r.titulo}`,
+            "@type": "Review", "@id": abs(L(ruta)) + "#review", url: abs(L(ruta)), inLanguage: enIngles ? "en" : "es",
+            name: enIngles ? `Review of ${r.titulo} by ${r.artista}` : `Reseña de ${r.titulo} de ${r.artista}`, headline: `${r.artista} – ${r.titulo}`,
             description: r.extracto, reviewBody: (r.cuerpo || []).map(b => b.p).filter(Boolean).join("\n\n"),
             datePublished: fechaISO(r.fecha), author: autorLD(r.autor), publisher: { "@id": SITIO + "/#org" },
             image: abs(r.portada),
@@ -257,13 +301,13 @@ module.exports = function crearSeo({ raiz, obtenerFicha, tokenListo }) {
               ...(r.anio ? { datePublished: String(r.anio) } : {}), ...(r.genero ? { genre: r.genero } : {})
             }
           },
-          migas([["Inicio", "/"], ["Reseñas", "/resenas"], [`${r.artista} – ${r.titulo}`, ruta]])
+          migasL([[tx(lang, "Inicio", "Home"), "/"], [tx(lang, "Reseñas", "Reviews"), "/resenas"], [`${r.artista} – ${r.titulo}`, ruta]])
         ]
       };
     }
 
     if (archivo === "noticia.html") {
-      const lista = noticias();
+      const lista = noticias(lang);
       const slug = decodeURIComponent(ruta.split("/").pop());
       const n = lista.find(x => x.slug === slug);
       if (!n) return metaDe(req, "404.html", 404);
@@ -271,17 +315,18 @@ module.exports = function crearSeo({ raiz, obtenerFicha, tokenListo }) {
         ...base, tipo: "article", imagen: n.imagen,
         titulo: `${n.titulo} · Vinilo Tracks`, desc: recortar(n.extracto),
         articulo: { publicado: n.fecha, seccion: n.categoria, autor: n.autor, tags: [n.categoria] },
-        contenido: htmlNoticia(n, lista),
+        contenido: htmlNoticia(n, lista, lang),
         precarga: n.imagen,
+        sinTraducir: lang === "en" && !n._en,
         ld: [
           {
-            "@type": "BlogPosting", "@id": abs(ruta) + "#post", url: abs(ruta), mainEntityOfPage: abs(ruta), inLanguage: "es",
+            "@type": "BlogPosting", "@id": abs(L(ruta)) + "#post", url: abs(L(ruta)), mainEntityOfPage: abs(L(ruta)), inLanguage: lang === "en" && n._en ? "en" : "es",
             headline: n.titulo.slice(0, 110), description: n.extracto, image: [abs(n.imagen)],
             datePublished: fechaISO(n.fecha), dateModified: fechaISO(n.actualizado || n.fecha),
             author: autorLD(n.autor), publisher: { "@id": SITIO + "/#org" },
             articleSection: n.categoria, wordCount: palabrasDe(n.cuerpo)
           },
-          migas([["Inicio", "/"], ["Blog & Noticias", "/noticias"], [n.titulo, ruta]])
+          migasL([[tx(lang, "Inicio", "Home"), "/"], [tx(lang, "Blog & Noticias", "Blog & News"), "/noticias"], [n.titulo, ruta]])
         ]
       };
     }
@@ -293,7 +338,7 @@ module.exports = function crearSeo({ raiz, obtenerFicha, tokenListo }) {
         try { d = await Promise.race([obtenerFicha(id), new Promise((_, no) => setTimeout(() => no(new Error("tarde")), 2500))]); }
         catch (e) { if (e.status === 404) return metaDe(req, "404.html", 404); }
       }
-      if (!d) return { ...base, titulo: "Ficha del vinilo · Vinilo Tracks", desc: "Ficha completa del vinilo: tracklist, créditos, sello, códigos y precio." };
+      if (!d) return { ...base, titulo: tx(lang, "Ficha del vinilo · Vinilo Tracks", "Vinyl details · Vinilo Tracks"), desc: tx(lang, "Ficha completa del vinilo: tracklist, créditos, sello, códigos y precio.", "Full vinyl details: tracklist, credits, label, matrix codes and price.") };
       const artista = (d.artistas || []).join(", ");
       const sello = d.sellos?.[0];
       const formato = d.formatos?.[0] ? [d.formatos[0].nombre, ...(d.formatos[0].detalles || [])].join(", ") : "";
@@ -301,43 +346,56 @@ module.exports = function crearSeo({ raiz, obtenerFicha, tokenListo }) {
       const portada = d.imagenes?.[0]?.url || OG_DEFAULT;
       return {
         ...base, imagen: portada,
-        titulo: `${artista} – ${d.titulo}${d.anio ? ` (${d.anio})` : ""}: vinilo, tracklist y precio · Vinilo Tracks`,
-        desc: recortar(`${d.titulo} de ${artista}${d.pais ? `, edición de ${d.pais}` : ""}${d.anio ? ` (${d.anio})` : ""}${formato ? ` en ${formato}` : ""}${sello ? `, sello ${sello.nombre}` : ""}. Tracklist completo, créditos, códigos de la matriz y precio de referencia.`),
+        titulo: lang === "en"
+          ? `${artista} – ${d.titulo}${d.anio ? ` (${d.anio})` : ""}: Vinyl, Tracklist and Price · Vinilo Tracks`
+          : `${artista} – ${d.titulo}${d.anio ? ` (${d.anio})` : ""}: vinilo, tracklist y precio · Vinilo Tracks`,
+        desc: recortar(lang === "en"
+          ? `${d.titulo} by ${artista}${d.pais ? `, ${d.pais} pressing` : ""}${d.anio ? ` (${d.anio})` : ""}${formato ? ` on ${formato}` : ""}${sello ? `, ${sello.nombre} label` : ""}. Full tracklist, credits, matrix codes and reference price.`
+          : `${d.titulo} de ${artista}${d.pais ? `, edición de ${d.pais}` : ""}${d.anio ? ` (${d.anio})` : ""}${formato ? ` en ${formato}` : ""}${sello ? `, sello ${sello.nombre}` : ""}. Tracklist completo, créditos, códigos de la matriz y precio de referencia.`),
         ld: [
           {
-            "@type": "MusicAlbum", url: abs(ruta), name: d.titulo, image: portada,
+            "@type": "MusicAlbum", url: abs(L(ruta)), name: d.titulo, image: portada,
             byArtist: (d.artistas || []).map(a => ({ "@type": "MusicGroup", name: a })),
             ...(d.anio ? { datePublished: String(d.anio) } : {}),
             ...(d.generos?.length ? { genre: d.generos } : {}),
             ...(pistas.length ? { numTracks: pistas.length, track: pistas.slice(0, 40).map((t, i) => ({ "@type": "MusicRecording", position: i + 1, name: t.titulo })) } : {}),
             ...(sello ? { albumRelease: { "@type": "MusicRelease", name: d.titulo, recordLabel: { "@type": "Organization", name: sello.nombre }, catalogNumber: sello.catalogo, musicReleaseFormat: /vinyl/i.test(formato) ? "https://schema.org/VinylFormat" : undefined } } : {})
           },
-          migas([["Inicio", "/"], ["Buscador", "/#buscador"], [`${artista} – ${d.titulo}`, ruta]])
+          migasL([[tx(lang, "Inicio", "Home"), "/"], [tx(lang, "Buscador", "Record finder"), "/#buscador"], [`${artista} – ${d.titulo}`, ruta]])
         ]
       };
     }
 
-    const e = ESTATICAS[ruta];
-    if (!e) return { ...base, titulo: `${MARCA}`, desc: ESTATICAS["/"].desc };
-    const ldExtra = [...(e.ld || [])];
+    const e0 = ESTATICAS[ruta];
+    if (!e0) return { ...base, titulo: `${MARCA}`, desc: tx(lang, ESTATICAS["/"].desc, ESTATICAS_EN["/"].desc) };
+    const e = lang === "en" ? { ...e0, ...ESTATICAS_EN[ruta] } : e0;
+    const ldExtra = [...(e0.ld || [])];
     if (e.lista) ldExtra.push({
-      "@type": "CollectionPage", url: abs(ruta), name: e.titulo.split(" · ")[0], isPartOf: { "@id": SITIO + "/#web" },
-      mainEntity: { "@type": "ItemList", itemListElement: e.lista().map((u, i) => ({ "@type": "ListItem", position: i + 1, url: abs(u) })) }
+      "@type": "CollectionPage", url: abs(L(ruta)), name: e.titulo.split(" · ")[0], isPartOf: { "@id": SITIO + "/#web" }, inLanguage: lang,
+      mainEntity: { "@type": "ItemList", itemListElement: e.lista().map((u, i) => ({ "@type": "ListItem", position: i + 1, url: abs(L(u)) })) }
     });
-    if (e.migas) ldExtra.push(migas(e.migas));
+    if (e.migas) ldExtra.push(migasL(e.migas));
     return { ...base, titulo: e.titulo, desc: e.desc, noindex: !!e.noindex, url: e.noindex ? null : ruta, ld: ldExtra, precarga: ruta === "/" ? "/img/singer.png" : null };
   }
 
   /* ---------- armar la página final ---------- */
   async function preparar(req, archivo, html, status = 200) {
     const m = await metaDe(req, archivo, status);
-    const canon = m.url ? abs(m.url === "/" ? "/" : m.url) : null;
+    const lang = m.lang || "es";
+    /* si una reseña todavía no tiene versión en inglés, su página /en apunta a la de español */
+    const canon = m.url ? abs(idioma.conPrefijo(m.url, m.sinTraducir ? "es" : lang)) : null;
+    const alternos = m.url && !m.noindex && !m.sinTraducir
+      ? [`<link rel="alternate" hreflang="es" href="${abs(m.url)}">`,
+         `<link rel="alternate" hreflang="en" href="${abs(idioma.conPrefijo(m.url, "en"))}">`,
+         `<link rel="alternate" hreflang="x-default" href="${abs(m.url)}">`].join("\n")
+      : null;
     const imagen = abs(m.imagen);
     const dims = srcsetDe(m.imagen);
 
     const head = [
       `<meta name="robots" content="${m.noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}">`,
       canon && `<link rel="canonical" href="${canon}">`,
+      alternos,
       `<meta name="theme-color" content="#060706">`,
       `<meta name="color-scheme" content="dark">`,
       `<link rel="icon" href="/favicon.svg" type="image/svg+xml">`,
@@ -347,7 +405,8 @@ module.exports = function crearSeo({ raiz, obtenerFicha, tokenListo }) {
       `<link rel="alternate" type="application/rss+xml" title="Vinilo Tracks: reseñas y notas" href="${SITIO}/feed.xml">`,
       /* Open Graph (Facebook, WhatsApp, iMessage, LinkedIn…) */
       `<meta property="og:site_name" content="${MARCA}">`,
-      `<meta property="og:locale" content="es_MX">`,
+      `<meta property="og:locale" content="${lang === "en" ? "en_US" : "es_MX"}">`,
+      `<meta property="og:locale:alternate" content="${lang === "en" ? "es_MX" : "en_US"}">`,
       `<meta property="og:type" content="${m.tipo}">`,
       `<meta property="og:title" content="${esc(m.titulo.replace(/ · Vinilo Tracks$/, ""))}">`,
       `<meta property="og:description" content="${esc(m.desc)}">`,
@@ -382,7 +441,7 @@ module.exports = function crearSeo({ raiz, obtenerFicha, tokenListo }) {
     const idMain = (out.match(/<main\b[^>]*\sid="([^"]+)"/) || [])[1];
     if (idMain) out = out.replace(/<main\b/, `<main tabindex="-1"`);
     else out = out.replace(/<main\b/, `<main id="principal" tabindex="-1"`);
-    out = out.replace(/<body([^>]*)>/, `<body$1>\n<a class="skip-link" href="#${idMain || "principal"}">Saltar al contenido</a>`);
+    out = out.replace(/<body([^>]*)>/, `<body$1>\n<a class="skip-link" href="#${idMain || "principal"}">${tx(lang, "Saltar al contenido", "Skip to content")}</a>`);
 
     /* contenido ya escrito para reseñas y notas */
     if (m.contenido) out = out.replace(/(<main\b[^>]*>)[\s\S]*?(<\/main>)/, `$1${m.contenido}$2`);
@@ -425,6 +484,8 @@ Allow: /
 Disallow: /api/
 Disallow: /auth/
 Disallow: /wishlist
+Disallow: /en/auth/
+Disallow: /en/wishlist
 
 Sitemap: ${SITIO}/sitemap.xml
 `);
@@ -443,11 +504,18 @@ Sitemap: ${SITIO}/sitemap.xml
         ...rs.map(r => ({ loc: `/resenas/${r.slug}`, lastmod: r.actualizado || r.fecha, prioridad: "0.8", frec: "monthly", img: [r.portada, r.foto].filter(Boolean), titulo: `${r.artista} – ${r.titulo}` })),
         ...ns.map(n => ({ loc: `/noticias/${n.slug}`, lastmod: n.actualizado || n.fecha, prioridad: "0.7", frec: "monthly", img: [n.imagen].filter(Boolean), titulo: n.titulo }))
       ];
+      /* cada página va dos veces (español y /en), y cada una dice dónde está la otra */
+      const enIngles = new Set([...resenas("en"), ...noticias("en")].filter(x => x._en).map(x => x.slug));
+      const tieneIngles = u => !/^\/(resenas|noticias)\//.test(u.loc) || enIngles.has(u.loc.split("/").pop());
+      const alternos = u => tieneIngles(u)
+        ? `\n    <xhtml:link rel="alternate" hreflang="es" href="${esc(abs(u.loc))}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${esc(abs(idioma.conPrefijo(u.loc, "en")))}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${esc(abs(u.loc))}"/>`
+        : "";
+      const todas = urls.flatMap(u => tieneIngles(u) ? [u, { ...u, loc: idioma.conPrefijo(u.loc, "en"), base: u.loc }] : [u]);
       res.type("application/xml").set("Cache-Control", "public, max-age=3600").send(
 `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${urls.map(u => `  <url>
-    <loc>${esc(abs(u.loc))}</loc>${u.lastmod ? `\n    <lastmod>${esc(u.lastmod)}</lastmod>` : ""}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${todas.map(u => `  <url>
+    <loc>${esc(abs(u.loc))}</loc>${alternos({ loc: u.base || u.loc })}${u.lastmod ? `\n    <lastmod>${esc(u.lastmod)}</lastmod>` : ""}
     <changefreq>${u.frec}</changefreq>
     <priority>${u.prioridad}</priority>${(u.img || []).map(i => `\n    <image:image><image:loc>${esc(abs(i))}</image:loc></image:image>`).join("")}
   </url>`).join("\n")}

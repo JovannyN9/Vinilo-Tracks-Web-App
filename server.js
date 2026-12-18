@@ -25,6 +25,8 @@ app.set("trust proxy", 1);       // necesario detrás de Render / Hostinger para
 app.use(express.json({ limit: "200kb" }));
 app.disable("x-powered-by");
 app.use((req, res, next) => seo.antes(req, res, next)); // redirecciones 301 y encabezados (rutas/seo.js)
+const idioma = require("./rutas/idioma");                // español / English (rutas/idioma.js)
+app.use("/api", idioma.erroresApi);                        // errores de la API en inglés para las páginas /en
 const PORT = process.env.PORT || 3000;
 const TOKEN = process.env.DISCOGS_TOKEN;
 const AÑO_MIN = Number(process.env.ANIO_MINIMO || 0);
@@ -347,32 +349,41 @@ const EN_PRODUCCION = !!process.env.RENDER || process.env.NODE_ENV === "producti
 const esLocal = req => /^(localhost|127\.|\[?::1)/.test(req?.hostname || "");
 const paginasListas = new Map();
 async function enviarPagina(req, res, archivo, status = 200) {
+  const lang = idioma.esIngles(req.path) ? "en" : "es";
   try {
-    let html = paginasListas.get(archivo);
+    const clave = lang + ":" + archivo;
+    let html = paginasListas.get(clave);
     if (!html) {
       html = fs.readFileSync(path.join(__dirname, "public", archivo), "utf8")
         .replace(/((?:src|href)="\/(?:js|css)\/[^"?]+\.(?:js|css))"/g, `$1?v=${VERSION}"`);
-      if (EN_PRODUCCION) paginasListas.set(archivo, html); // en tu compu se relee siempre, para ver tus cambios
+      if (lang === "en") html = idioma.traducirHtml(html);
+      if (EN_PRODUCCION) paginasListas.set(clave, html); // en tu compu se relee siempre, para ver tus cambios
     }
     const listo = await seo.preparar(req, archivo, html, status);
     res.set("Cache-Control", "no-cache");
-    res.status(listo.status).type("html").send(listo.html);
+    res.status(listo.status).type("html").send(lang === "en" ? idioma.enlacesEn(listo.html) : listo.html);
   } catch (err) {
     console.error("Error armando la página:", err);
-    res.status(500).type("text").send("Algo falló. Intenta de nuevo en un momento.");
+    res.status(500).type("text").send(lang === "en" ? "Something went wrong. Please try again in a moment." : "Algo falló. Intenta de nuevo en un momento.");
   }
 }
+/* cada página existe en español (/resenas) y en inglés (/en/resenas).
+   Las de español pasan antes por la detección de idioma (rutas/idioma.js). */
 const pagina = archivo => (req, res) => enviarPagina(req, res, archivo);
-app.get("/", pagina("index.html"));
-app.get("/resenas", pagina("resenas.html"));
-app.get("/resenas/:slug", pagina("resena.html"));
-app.get("/noticias", pagina("noticias.html"));
-app.get("/noticias/:slug", pagina("noticia.html"));
-app.get("/vinilo/:id", pagina("vinilo.html"));
-app.get("/wishlist", pagina("wishlist.html"));
-app.get("/identificar", pagina("identificar.html"));
-app.get("/about", pagina("about.html"));
-app.get("/auth/callback", pagina("auth-callback.html"));
+function rutaDoble(ruta, archivo) {
+  app.get(ruta, idioma.redireccionPorIdioma, pagina(archivo));
+  app.get(ruta === "/" ? "/en" : "/en" + ruta, pagina(archivo));
+}
+rutaDoble("/", "index.html");
+rutaDoble("/resenas", "resenas.html");
+rutaDoble("/resenas/:slug", "resena.html");
+rutaDoble("/noticias", "noticias.html");
+rutaDoble("/noticias/:slug", "noticia.html");
+rutaDoble("/vinilo/:id", "vinilo.html");
+rutaDoble("/wishlist", "wishlist.html");
+rutaDoble("/identificar", "identificar.html");
+rutaDoble("/about", "about.html");
+rutaDoble("/auth/callback", "auth-callback.html");
 
 app.use(express.static(path.join(__dirname, "public"), {
   index: false,
