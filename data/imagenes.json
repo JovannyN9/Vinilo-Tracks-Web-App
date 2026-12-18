@@ -11,6 +11,39 @@
    480
   ]
  },
+ "/img/at-lp120xusb.jpg": {
+  "w": 351,
+  "h": 351,
+  "v": []
+ },
+ "/img/at-lp60x.jpg": {
+  "w": 2576,
+  "h": 1352,
+  "v": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "/img/at-lp70x.jpg": {
+  "w": 447,
+  "h": 447,
+  "v": []
+ },
+ "/img/at-lp7x.jpg": {
+  "w": 638,
+  "h": 480,
+  "v": [
+   480
+  ]
+ },
+ "/img/audioengine-a5plus.jpg": {
+  "w": 587,
+  "h": 523,
+  "v": [
+   480
+  ]
+ },
  "/img/capsula-0.jpg": {
   "w": 559,
   "h": 1244,
@@ -165,6 +198,16 @@
   "h": 447,
   "v": []
  },
+ "/img/edifier-r1280db.jpg": {
+  "w": 447,
+  "h": 447,
+  "v": []
+ },
+ "/img/fluance-rt85.jpg": {
+  "w": 447,
+  "h": 447,
+  "v": []
+ },
  "/img/foto-banda-luz.jpg": {
   "w": 2048,
   "h": 1244,
@@ -268,6 +311,25 @@
   "h": 512,
   "v": []
  },
+ "/img/kanto-yu4.jpg": {
+  "w": 515,
+  "h": 388,
+  "v": []
+ },
+ "/img/klipsch-r51pm.jpg": {
+  "w": 1000,
+  "h": 1000,
+  "v": [
+   480
+  ]
+ },
+ "/img/klipsch-the-fives.jpg": {
+  "w": 738,
+  "h": 414,
+  "v": [
+   480
+  ]
+ },
  "/img/nota-bocinas-tornamesa.jpg": {
   "w": 1000,
   "h": 1000,
@@ -321,6 +383,34 @@
    960
   ]
  },
+ "/img/project-debut-carbon-evo.jpg": {
+  "w": 597,
+  "h": 335,
+  "v": [
+   480
+  ]
+ },
+ "/img/rega-planar-1.jpg": {
+  "w": 568,
+  "h": 352,
+  "v": [
+   480
+  ]
+ },
+ "/img/rega-planar-3-rs.jpg": {
+  "w": 1946,
+  "h": 1946,
+  "v": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "/img/rega-planar-6-rs.jpg": {
+  "w": 351,
+  "h": 351,
+  "v": []
+ },
  "/img/singer.png": {
   "w": 2500,
   "h": 2226,
@@ -337,12 +427,49 @@
    480
   ]
  },
+ "/img/sony-ps-lx3bt.jpg": {
+  "w": 400,
+  "h": 400,
+  "v": []
+ },
+ "/img/technics-sl-1200gr2.jpg": {
+  "w": 400,
+  "h": 280,
+  "v": []
+ },
+ "/img/technics-sl-1200mk7.jpg": {
+  "w": 1600,
+  "h": 1200,
+  "v": [
+   480,
+   960
+  ]
+ },
+ "/img/technics-sl-1300g.jpg": {
+  "w": 447,
+  "h": 447,
+  "v": []
+ },
+ "/img/technics-sl-1500cs.jpg": {
+  "w": 638,
+  "h": 480,
+  "v": [
+   480
+  ]
+ },
  "/img/tormentas-inesperadas.jpeg": {
   "w": 1080,
   "h": 1080,
   "v": [
    480,
    960
+  ]
+ },
+ "/img/uturn-orbit-basic.jpg": {
+  "w": 594,
+  "h": 336,
+  "v": [
+   480
   ]
  }
 }

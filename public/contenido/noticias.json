@@ -290,7 +290,7 @@
           {
             "marca": "Audio-Technica",
             "modelo": "AT-LP60X",
-            "imagen": "",
+            "imagen": "/img/at-lp60x.jpg",
             "etiqueta": "La más fácil",
             "specs": [
               "Automática",
@@ -304,7 +304,7 @@
           {
             "marca": "Audio-Technica",
             "modelo": "AT-LP70X",
-            "imagen": "",
+            "imagen": "/img/at-lp70x.jpg",
             "precio": "~ $250",
             "specs": [
               "Automática",
@@ -317,7 +317,7 @@
           {
             "marca": "Sony",
             "modelo": "PS-LX3BT",
-            "imagen": "",
+            "imagen": "/img/sony-ps-lx3bt.jpg",
             "etiqueta": "Sin cables",
             "specs": [
               "Automática",
@@ -329,7 +329,7 @@
           {
             "marca": "U-Turn",
             "modelo": "Orbit Basic",
-            "imagen": "",
+            "imagen": "/img/uturn-orbit-basic.jpg",
             "precio": "~ $250",
             "specs": [
               "Manual",
@@ -342,7 +342,7 @@
           {
             "marca": "Audio-Technica",
             "modelo": "AT-LP120XUSB",
-            "imagen": "",
+            "imagen": "/img/at-lp120xusb.jpg",
             "etiqueta": "Nuestra favorita",
             "precio": "$350 – $400",
             "specs": [
@@ -409,7 +409,7 @@
           {
             "marca": "Fluance",
             "modelo": "RT85",
-            "imagen": "",
+            "imagen": "/img/fluance-rt85.jpg",
             "precio": "~ $550",
             "specs": [
               "Manual",
@@ -422,7 +422,7 @@
           {
             "marca": "Rega",
             "modelo": "Planar 1",
-            "imagen": "",
+            "imagen": "/img/rega-planar-1.jpg",
             "etiqueta": "La compra más segura",
             "precio": "~ $600",
             "specs": [
@@ -431,12 +431,13 @@
               "Armada en Inglaterra"
             ],
             "d": "Para muchos, la primera tornamesa seria por definición. Brazo RB110 ensamblado a mano en Inglaterra, cápsula Rega Carbon instalada y cero complicaciones. Alrededor de 600 dólares, y lleva años ganando premios en su rango.",
-            "amazon": "Rega Planar 1"
+            "amazon": "Rega Planar 1",
+            "ajuste": "cover"
           },
           {
             "marca": "Pro-Ject",
             "modelo": "Debut Carbon EVO",
-            "imagen": "",
+            "imagen": "/img/project-debut-carbon-evo.jpg",
             "etiqueta": "Para tus 78",
             "precio": "~ $600",
             "specs": [
@@ -445,24 +446,26 @@
               "Varios colores"
             ],
             "d": "Brazo de fibra de carbono, tres velocidades y muchas opciones de color. Alrededor de 600 dólares. Su versión nueva, la Debut EVO 2, mejora el plato y la fuente de poder, y ronda entre 700 y 800 dólares.",
-            "amazon": "Pro-Ject Debut Carbon EVO"
+            "amazon": "Pro-Ject Debut Carbon EVO",
+            "ajuste": "cover"
           },
           {
             "marca": "Audio-Technica",
             "modelo": "AT-LP7X",
-            "imagen": "",
+            "imagen": "/img/at-lp7x.jpg",
             "precio": "~ $1,000",
             "specs": [
               "Manual",
               "Banda"
             ],
             "d": "La tornamesa de banda más ambiciosa de Audio-Technica, alrededor de 1,000 dólares. Para quien confía en la marca y quiere dar el salto sin cambiar de casa.",
-            "amazon": "Audio-Technica AT-LP7X"
+            "amazon": "Audio-Technica AT-LP7X",
+            "ajuste": "cover"
           },
           {
             "marca": "Rega",
             "modelo": "Planar 3 RS",
-            "imagen": "",
+            "imagen": "/img/rega-planar-3-rs.jpg",
             "etiqueta": "Para toda la vida",
             "precio": "~ $1,800",
             "specs": [
@@ -519,7 +522,7 @@
           {
             "marca": "Technics",
             "modelo": "SL-1200MK7",
-            "imagen": "",
+            "imagen": "/img/technics-sl-1200mk7.jpg",
             "etiqueta": "Para DJ",
             "precio": "~ $1,300",
             "specs": [
@@ -528,24 +531,26 @@
               "Sucesora en 2027"
             ],
             "d": "El estándar de los DJs desde hace décadas, en su versión moderna con motor de tracción directa sin núcleo. Alrededor de 1,300 dólares. Technics ya anunció su sucesora, la SL-1210MKX, que llega en enero de 2027 con un rango de pitch dedicado de ±4 %.",
-            "amazon": "Technics SL-1200MK7"
+            "amazon": "Technics SL-1200MK7",
+            "ajuste": "cover"
           },
           {
             "marca": "Technics",
             "modelo": "SL-1500CS",
-            "imagen": "",
+            "imagen": "/img/technics-sl-1500cs.jpg",
             "etiqueta": "Nueva en 2026",
             "specs": [
               "ΔΣ-Drive",
               "Para escuchar en casa"
             ],
             "d": "Nueva en 2026. Toma la base de la SL-1500C y le mete el sistema ΔΣ-Drive (Delta Sigma) de las Technics más caras, que controla el motor para casi eliminar vibraciones. Es la entrada al sonido de gama alta de Technics para escuchar en casa.",
-            "amazon": "Technics SL-1500CS"
+            "amazon": "Technics SL-1500CS",
+            "ajuste": "cover"
           },
           {
             "marca": "Technics",
             "modelo": "SL-1200GR2",
-            "imagen": "",
+            "imagen": "/img/technics-sl-1200gr2.jpg",
             "etiqueta": "Nuestra favorita para casa",
             "precio": "$2,200 – $2,500",
             "specs": [
@@ -558,19 +563,20 @@
           {
             "marca": "Technics",
             "modelo": "SL-1300G",
-            "imagen": "",
+            "imagen": "/img/technics-sl-1300g.jpg",
             "precio": "desde $3,299",
             "specs": [
               "Premio What Hi-Fi? 2026",
               "Sin cápsula ni preamp"
             ],
             "d": "Ganadora de premio What Hi-Fi? 2026 y de las más alabadas por la crítica en años recientes. Salió en 3,299 dólares y hoy Technics la lista más cara en su tienda de Estados Unidos. No trae cápsula ni preamp.",
-            "amazon": "Technics SL-1300G"
+            "amazon": "Technics SL-1300G",
+            "ajuste": "cover"
           },
           {
             "marca": "Rega",
             "modelo": "Planar 6 RS",
-            "imagen": "",
+            "imagen": "/img/rega-planar-6-rs.jpg",
             "etiqueta": "Nueva en 2026",
             "specs": [
               "Mejoras de la Planar 3 RS, un nivel arriba"
@@ -636,7 +642,7 @@
           {
             "marca": "Edifier",
             "modelo": "R1280DB",
-            "imagen": "",
+            "imagen": "/img/edifier-r1280db.jpg",
             "etiqueta": "La económica",
             "specs": [
               "Gabinete de madera",
@@ -650,7 +656,7 @@
           {
             "marca": "Kanto",
             "modelo": "YU4",
-            "imagen": "",
+            "imagen": "/img/kanto-yu4.jpg",
             "etiqueta": "Sin preamp extra",
             "precio": "~ $450",
             "specs": [
@@ -663,7 +669,7 @@
           {
             "marca": "Klipsch",
             "modelo": "R-51PM",
-            "imagen": "",
+            "imagen": "/img/klipsch-r51pm.jpg",
             "etiqueta": "Para rock",
             "specs": [
               "Preamp phono",
@@ -676,7 +682,7 @@
           {
             "marca": "Audioengine",
             "modelo": "A5+",
-            "imagen": "",
+            "imagen": "/img/audioengine-a5plus.jpg",
             "precio": "~ $600",
             "specs": [
               "Sin phono",
@@ -689,7 +695,7 @@
           {
             "marca": "Klipsch",
             "modelo": "The Fives",
-            "imagen": "",
+            "imagen": "/img/klipsch-the-fives.jpg",
             "precio": "$700 – $800",
             "specs": [
               "Entrada phono",

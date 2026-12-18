@@ -94,7 +94,7 @@ module.exports = function crearSeo({ raiz, obtenerFicha, tokenListo }) {
   const linkAmazonProducto = q => `https://www.amazon.com/s?k=${encodeURIComponent(q)}&tag=jovannygarc08-20`;
   const productos = (lista, lang) => `<div class="productos">${lista.map((p, i) => `
     <article class="prod">
-      <div class="prod-media${p.imagen ? "" : " prod-media-ph"}">
+      <div class="prod-media${p.imagen ? (p.ajuste === "cover" ? " prod-media-cover" : "") : " prod-media-ph"}">
         ${p.imagen ? img(p.imagen, `${p.marca} ${p.modelo}`, { sizes: "(max-width: 700px) 92vw, 320px" }) : `<div class="prod-ph" aria-hidden="true"><span class="prod-ph-disc"></span><b>${esc(p.modelo)}</b><i>${esc(p.marca)}</i></div>`}
         <span class="prod-n" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
       </div>

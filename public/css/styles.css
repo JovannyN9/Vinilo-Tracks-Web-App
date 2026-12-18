@@ -937,7 +937,9 @@ main:focus { outline: none; }
 .prod { display: grid; grid-template-columns: 220px minmax(0, 1fr); border: 1px solid var(--line); border-radius: 20px; background: var(--panel); overflow: hidden; font-size: 16px; line-height: 1.55; transition: border-color .25s; }
 .prod:hover { border-color: color-mix(in srgb, var(--neon) 45%, var(--line)); }
 .prod-media { position: relative; background: var(--bone); display: grid; place-items: center; min-height: 220px; }
-.prod-media img { width: 100%; height: 100%; object-fit: contain; padding: 18px; }
+.prod-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 16px; }
+.prod-media-cover img { object-fit: cover; padding: 0; }
+.prod-media:not(.prod-media-cover) img { mix-blend-mode: multiply; } /* el blanco de la foto se funde con el fondo */   /* fotos de ambiente: llenan todo el cuadro */
 .prod-media-ph { background: var(--panel-2); overflow: hidden; }
 .prod-ph { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px 16px 18px; }
 .prod-ph-disc { position: absolute; width: 200px; height: 200px; right: -56px; top: -48px; border-radius: 50%;
@@ -959,8 +961,8 @@ main:focus { outline: none; }
 .prod-buy { margin-top: auto; text-decoration: none; }
 @media (max-width: 640px) {
   .prod { grid-template-columns: 1fr; }
-  .prod-media { min-height: 150px; }
-  .prod-media-ph { min-height: 120px; }
+  .prod-media { min-height: 0; aspect-ratio: 4 / 3; }
+  .prod-media-ph { aspect-ratio: auto; min-height: 120px; }
   .prod-ph b, .prod-ph i { display: none; } /* en celular el nombre ya va abajo */
 }
 @media (prefers-reduced-motion: reduce) { .prod-ph-disc { animation: none; } }
