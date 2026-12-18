@@ -112,6 +112,19 @@ Cada reseña busca sola su vinilo en Discogs (por artista y título) para mostra
 - **Tarjetas de producto (guías):** en el `cuerpo` de una nota, un bloque `{ "productos": [ ... ] }` con `marca`, `modelo`, `imagen` (opcional: `/img/archivo.jpg`), `etiqueta`, `precio`, `specs`, `d` y `amazon` (lo que se busca en Amazon). Sin imagen sale el modelo en grande sobre un disco.
 - **Amazon:** el botón "Comprar en Amazon / Buy on Amazon" solo sale a quien está en Estados Unidos (zona horaria del dispositivo). El tag está en `VT.AMAZON_TAG` (`public/js/core.js`).
 
+## Diccionario de acordes (/acordes)
+
+- 204 acordes (12 notas × 17 tipos) con hasta 4 formas cada uno. Los datos están en `public/contenido/acordes.json` y los genera `python3 scripts/acordes.py`: el script prueba todas las posiciones del diapasón y solo se queda con las que tienen exactamente las notas del acorde, la raíz en el bajo y caben en la mano. Las formas abiertas clásicas (C, G, Am…) van primero.
+- Las páginas se arman en el servidor (`rutas/acordes.js`), con los diagramas en SVG; `public/js/acordes.js` solo pone el sonido.
+
+## Para agentes de IA
+
+- `/llms.txt`: resumen del sitio con links a todas las reseñas y guías.
+- Reseñas, notas y acordes se pueden pedir en Markdown con el encabezado `Accept: text/markdown`.
+- `robots.txt` trae `Content-Signal: search=yes, ai-input=yes, ai-train=no` (cámbialo en `rutas/seo.js` si quieres otra cosa).
+- La detección de idioma solo redirige a navegadores de personas; bots y agentes reciben la página que pidieron.
+- Contacto en el JSON-LD y en el footer (`hello@vinilotracks.com`); página de términos en `/terminos`. Para los links de redes (sameAs), llena `REDES` en el `.env` / panel de Hostinger.
+
 ## Videos en las cápsulas
 
 Ahorita están apagados: las cápsulas muestran solo las imágenes con el zoom lento. Si algún día quieres videos, así se activan.

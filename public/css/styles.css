@@ -64,10 +64,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .logo span { font-family: var(--f-display); font-size: 22px; letter-spacing: .06em; color: var(--ink); -webkit-text-stroke: 1.2px var(--neon); text-shadow: 0 0 10px color-mix(in srgb, var(--neon) 70%, transparent); }
 @keyframes spin { to { transform: rotate(360deg); } }
 nav ul { display: flex; gap: clamp(18px, 2.4vw, 36px); list-style: none; margin: 0; padding: 0; }
-nav a { font-family: var(--f-mono); font-size: 13px; text-decoration: none; color: var(--bone); transition: color .2s; }
+nav a { font-family: var(--f-mono); font-size: 13px; text-decoration: none; color: var(--bone); transition: color .2s; white-space: nowrap; }
 nav a:hover, nav a[aria-current] { color: var(--lime); }
 .bar-actions { display: flex; align-items: center; gap: 10px; }
-.btn-search { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--neon); color: var(--neon); background: none; border-radius: 99px; padding: 8px 16px; font-family: var(--f-mono); font-size: 13px; cursor: pointer; text-decoration: none; }
+.btn-search { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--neon); color: var(--neon); background: none; border-radius: 99px; padding: 8px 16px; font-family: var(--f-mono); font-size: 13px; cursor: pointer; text-decoration: none; }
 .btn-search:hover { background: var(--neon); color: var(--ink); }
 /* ES / EN: en compu va como botón; en celular, dentro del menú */
 .lang-btn { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--bone); font-family: var(--f-mono); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-decoration: none; transition: border-color .2s, color .2s; }
@@ -82,7 +82,7 @@ nav a:hover, nav a[aria-current] { color: var(--lime); }
 .menu-open .menu-btn span:first-child { transform: translateY(3.25px) rotate(45deg); }
 .menu-open .menu-btn span:last-child { transform: translateY(-3.25px) rotate(-45deg); }
 
-@media (max-width: 980px) {
+@media (max-width: 1120px) {   /* con 6 secciones, el menú completo ya no cabe antes de este ancho */
   .menu-btn { display: flex; }
   .btn-search span { display: none; }
   .btn-search { padding: 0; width: 40px; height: 40px; justify-content: center; }
@@ -508,7 +508,7 @@ select { background: var(--ink); color: var(--bone); border: 1px solid var(--lin
 #acct-salir { color: var(--mute); }
 .link-btn { background: none; border: 0; padding: 0; color: var(--lime); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .drawer-note { margin: 0 0 14px; font-size: 13.5px; color: var(--soft); }
-@media (max-width: 980px) { .nav-new { margin-left: 4px; } }
+@media (max-width: 1120px) { .nav-new { margin-left: 4px; } }
 @media (max-width: 420px) { .bar-actions { gap: 6px; } .bar { gap: 10px; } }
 
 /* =========================================================
@@ -966,3 +966,96 @@ main:focus { outline: none; }
   .prod-ph b, .prod-ph i { display: none; } /* en celular el nombre ya va abajo */
 }
 @media (prefers-reduced-motion: reduce) { .prod-ph-disc { animation: none; } }
+
+/* =========================================================
+   DICCIONARIO DE ACORDES (/acordes)
+   ========================================================= */
+.ac-head h1 { font-size: clamp(54px, 9vw, 150px); }
+.ac section { padding-block: 0; }   /* las secciones del sitio traen mucho aire arriba y abajo; aquí no */
+.ac-simbolo { color: var(--neon); text-shadow: var(--glow); margin-right: .12em; text-transform: none; } /* "E♭m" no puede volverse "E♭M" */
+.ac-datos { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 26px 0 0; }
+.ac-datos dt { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--mute); margin-bottom: 8px; }
+.ac-datos dd { margin: 0; }
+.ac-notas { display: flex; flex-wrap: wrap; gap: 8px; }
+.ac-notas span { font-family: var(--f-display); font-size: 30px; line-height: 1; padding: 8px 14px 6px; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line); color: var(--bone); }
+.ac-formula span { font-family: var(--f-mono); font-size: 16px; padding: 10px 12px; color: var(--lime); }
+.ac-notas .ac-opc { border-style: dashed; color: var(--mute); }
+
+/* selector de nota y tipo */
+.ac-sel { display: grid; gap: 14px; padding: 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); margin-bottom: clamp(28px, 4vw, 48px); }
+.ac-sel-fila { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: start; }
+.ac-sel-tit { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--mute); padding-top: 9px; }
+.ac-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ac-chips .chip { text-decoration: none; display: inline-flex; align-items: baseline; gap: 6px; }
+.ac-chips .chip small { font-size: 10.5px; color: var(--mute); }
+.ac-chips .chip[aria-current="page"] { background: var(--neon); border-color: var(--neon); color: var(--ink); }
+.ac-chips .chip[aria-current="page"] small { color: var(--ink); opacity: .7; }
+@media (max-width: 600px) {
+  .ac-sel { padding: 16px; }
+  .ac-sel-fila { grid-template-columns: 1fr; gap: 8px; }
+  .ac-sel-tit { padding-top: 0; }
+  .ac-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; margin-right: -16px; }
+  .ac-chips .chip { flex: 0 0 auto; }
+}
+
+/* diagramas */
+.ac-formas { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.ac-forma { margin: 0; padding: 22px 18px 18px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); display: grid; justify-items: center; gap: 14px; transition: border-color .25s; }
+.ac-forma:hover { border-color: color-mix(in srgb, var(--neon) 45%, var(--line)); }
+.ac-svg { width: 100%; max-width: 190px; height: auto; display: block; overflow: visible; }
+.ac-traste { stroke: var(--line); stroke-width: 1.6; }
+.ac-cuerda { stroke: var(--mute); stroke-width: 1.2; }
+.ac-ceja { fill: var(--bone); }
+.ac-base { fill: var(--mute); font-family: var(--f-mono); font-size: 11px; }
+.ac-aire { fill: none; stroke: var(--bone); stroke-width: 1.6; }
+.ac-aire.ac-raiz { stroke: var(--lime); }
+.ac-x { stroke: var(--mute); stroke-width: 1.8; stroke-linecap: round; }
+.ac-barra { fill: var(--neon); }
+.ac-dedo { fill: var(--neon); }
+.ac-dedo.ac-raiz { fill: var(--lime); stroke: var(--ink); stroke-width: 1.5; }
+.ac-num { fill: var(--ink); font-family: var(--f-mono); font-size: 9.5px; font-weight: 600; text-anchor: middle; }
+.ac-nota { fill: var(--mute); font-family: var(--f-mono); font-size: 6.8px; letter-spacing: -.02em; text-anchor: middle; }
+.ac-forma figcaption { display: grid; justify-items: center; gap: 6px; text-align: center; }
+.ac-forma-n { font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--lime); }
+.ac-forma-lugar { font-size: 14px; color: var(--soft); }
+.ac-tab { font-family: var(--f-mono); font-size: 15px; letter-spacing: .12em; color: var(--bone); background: var(--panel-2); border-radius: 8px; padding: 4px 10px; }
+.ac-play { margin-top: 4px; }
+.ac-forma.sonando { animation: ac-pulso .9s ease-out; }
+@keyframes ac-pulso { 0% { border-color: var(--neon); box-shadow: var(--glow); } 100% { border-color: var(--line); box-shadow: none; } }
+
+/* tarjetas chiquitas, leyenda, lista completa, equipo */
+.ac-rel, .ac-leyenda, .ac-todos, .ac-equipo { margin-top: clamp(44px, 6vw, 80px); }
+.ac h2 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: clamp(30px, 3vw, 46px); line-height: 1; margin: 0 0 20px; }
+.ac-mini-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; }
+.ac-mini { display: grid; justify-items: center; gap: 4px; padding: 16px 10px 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); text-decoration: none; color: var(--bone); transition: border-color .2s, transform .2s; }
+.ac-mini:hover { border-color: var(--neon); transform: translateY(-2px); }
+.ac-mini .ac-svg { max-width: 110px; }
+.ac-mini .ac-nota { display: none; }
+.ac-mini strong { font-family: var(--f-display); font-weight: 400; font-size: 26px; line-height: 1; margin-top: 6px; text-transform: none; }
+.ac-mini span { font-size: 12.5px; color: var(--mute); text-align: center; }
+.ac-leyenda ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; max-width: 72ch; color: var(--soft); }
+.ac-leyenda b { color: var(--bone); }
+.ac-todos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px 28px; }
+.ac-todos h3 { margin: 0 0 10px; font-family: var(--f-mono); font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--lime); font-weight: 600; }
+.ac-todos ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.ac-todos a { display: inline-block; font-family: var(--f-mono); font-size: 13px; color: var(--soft); text-decoration: none; border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; }
+.ac-todos a:hover { color: var(--ink); background: var(--neon); border-color: var(--neon); }
+.ac-equipo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.ac-equipo-item { display: grid; gap: 6px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); text-decoration: none; color: var(--bone); transition: border-color .2s; }
+.ac-equipo-item:hover { border-color: var(--neon); }
+.ac-equipo-item span { font-size: 14px; color: var(--soft); }
+.ac-equipo-item em { font-style: normal; font-size: 12.5px; color: var(--lime); margin-top: 4px; }
+@media (prefers-reduced-motion: reduce) { .ac-forma.sonando { animation: none; } .ac-mini:hover { transform: none; } }
+
+/* acordes en celular: dos formas por fila (va al final para ganarle a las reglas de arriba) */
+@media (max-width: 600px) {
+  .ac-formas { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ac-forma { padding: 16px 10px 14px; gap: 10px; }
+  .ac-forma-lugar { font-size: 12.5px; }
+  .ac-tab { font-size: 13px; letter-spacing: .06em; }
+  .ac-forma .ac-nota { display: none; }
+}
+@media (min-width: 1121px) and (max-width: 1260px) {
+  .btn-search span { display: none; }
+  .btn-search { padding: 0; width: 40px; height: 40px; justify-content: center; }
+}
