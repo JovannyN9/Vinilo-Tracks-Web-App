@@ -109,6 +109,7 @@ Cada reseña busca sola su vinilo en Discogs (por artista y título) para mostra
 - Si alguien entra a una página en español con el celular en inglés y nunca ha escogido idioma, el servidor lo manda a `/en`. El botón **ES / EN** del header guarda la elección (cookie `vt_lang`) y eso manda sobre todo.
 - **Reseñas y notas en inglés:** `public/contenido/en/resenas.json` y `public/contenido/en/noticias.json`. Mismo `slug` que en español y solo los campos que cambian (`pais`, `estilo`, `extracto`, `cita`, `cuerpo`; en notas `titulo`, `categoria`, `extracto`, `cuerpo`). Lo que no esté traducido sale en español.
 - **Textos de la interfaz:** en el JavaScript se escriben con `VT.t("español", "English")`. Los textos fijos de los `.html` se traducen en `HTML_EN` dentro de `rutas/idioma.js`: si cambias un texto en un `.html`, cámbialo ahí también.
+- **Tarjetas de producto (guías):** en el `cuerpo` de una nota, un bloque `{ "productos": [ ... ] }` con `marca`, `modelo`, `imagen` (opcional: `/img/archivo.jpg`), `etiqueta`, `precio`, `specs`, `d` y `amazon` (lo que se busca en Amazon). Sin imagen sale el modelo en grande sobre un disco.
 - **Amazon:** el botón "Comprar en Amazon / Buy on Amazon" solo sale a quien está en Estados Unidos (zona horaria del dispositivo). El tag está en `VT.AMAZON_TAG` (`public/js/core.js`).
 
 ## Videos en las cápsulas

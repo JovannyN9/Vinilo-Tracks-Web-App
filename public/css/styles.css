@@ -927,3 +927,40 @@ main:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 }
+
+/* =========================================================
+   TARJETAS DE PRODUCTO (guías de tornamesas y bocinas)
+   Con foto: la foto va sobre fondo claro (casi todas las fotos de producto son de fondo blanco).
+   Sin foto: el modelo en grande sobre un disco girando.
+   ========================================================= */
+.prose .productos { display: grid; gap: 18px; margin: 1.4em 0 2.2em; }
+.prod { display: grid; grid-template-columns: 220px minmax(0, 1fr); border: 1px solid var(--line); border-radius: 20px; background: var(--panel); overflow: hidden; font-size: 16px; line-height: 1.55; transition: border-color .25s; }
+.prod:hover { border-color: color-mix(in srgb, var(--neon) 45%, var(--line)); }
+.prod-media { position: relative; background: var(--bone); display: grid; place-items: center; min-height: 220px; }
+.prod-media img { width: 100%; height: 100%; object-fit: contain; padding: 18px; }
+.prod-media-ph { background: var(--panel-2); overflow: hidden; }
+.prod-ph { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px 16px 18px; }
+.prod-ph-disc { position: absolute; width: 200px; height: 200px; right: -56px; top: -48px; border-radius: 50%;
+  background: radial-gradient(circle, var(--lime) 0 15%, var(--ink) 15.5% 17%, transparent 17.5%),
+              repeating-radial-gradient(circle, var(--ink) 0 3px, var(--panel) 3px 5px);
+  box-shadow: 0 0 0 1px var(--line); animation: spin 14s linear infinite; }
+.prod-ph b { position: relative; font-family: var(--f-display); font-weight: 400; font-size: clamp(26px, 3vw, 34px); line-height: .95; color: var(--lime); text-transform: uppercase; overflow-wrap: anywhere; }
+.prod-ph i { position: relative; font-style: normal; font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); margin-top: 6px; }
+.prod-n { position: absolute; top: 12px; left: 12px; font-family: var(--f-mono); font-size: 12px; font-weight: 600; background: var(--ink); color: var(--lime); border-radius: 99px; padding: 4px 9px; }
+.prod-body { padding: 20px 22px 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.prod-tag { font-family: var(--f-mono); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; background: var(--neon); color: var(--ink); border-radius: 99px; padding: 3px 10px; box-shadow: var(--glow); }
+.prose .prod-name { margin: 0; font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: clamp(26px, 2.2vw, 32px); line-height: 1; color: var(--bone); }
+.prod-name small { display: block; font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .1em; color: var(--mute); margin-bottom: 6px; }
+.prose p.prod-price { margin: 0; font-family: var(--f-mono); font-size: 15px; color: var(--lime); }
+.prod-price span { color: var(--mute); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; margin-right: 4px; }
+.prod-specs { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.prod-specs li { font-family: var(--f-mono); font-size: 11.5px; line-height: 1.4; border: 1px solid var(--line); color: var(--soft); border-radius: 99px; padding: 3px 10px; }
+.prose p.prod-d { margin: 4px 0 8px; color: var(--soft); font-size: 15.5px; }
+.prod-buy { margin-top: auto; text-decoration: none; }
+@media (max-width: 640px) {
+  .prod { grid-template-columns: 1fr; }
+  .prod-media { min-height: 150px; }
+  .prod-media-ph { min-height: 120px; }
+  .prod-ph b, .prod-ph i { display: none; } /* en celular el nombre ya va abajo */
+}
+@media (prefers-reduced-motion: reduce) { .prod-ph-disc { animation: none; } }

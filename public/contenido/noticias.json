@@ -286,26 +286,73 @@
         "h2": "Las 5"
       },
       {
-        "items": [
+        "productos": [
           {
-            "t": "Audio-Technica AT-LP60X",
-            "d": "La clásica para empezar. Totalmente automática, de banda, con preamp integrado y aguja reemplazable. La conectas, pones el disco y listo. Es la más económica de esta lista y existe en versión con Bluetooth (AT-LP60XBT)."
+            "marca": "Audio-Technica",
+            "modelo": "AT-LP60X",
+            "imagen": "",
+            "etiqueta": "La más fácil",
+            "specs": [
+              "Automática",
+              "Banda",
+              "Preamp integrado",
+              "Versión Bluetooth"
+            ],
+            "d": "La clásica para empezar. Totalmente automática, de banda, con preamp integrado y aguja reemplazable. La conectas, pones el disco y listo. Es la más económica de esta lista y existe en versión con Bluetooth (AT-LP60XBT).",
+            "amazon": "Audio-Technica AT-LP60X"
           },
           {
-            "t": "Audio-Technica AT-LP70X",
-            "d": "El escalón de arriba de la LP60X. También automática, con brazo en forma de J y una aguja que se puede mejorar más adelante. Alrededor de 250 dólares. Buena para quien quiere comodidad pero sabe que se va a clavar."
+            "marca": "Audio-Technica",
+            "modelo": "AT-LP70X",
+            "imagen": "",
+            "precio": "~ $250",
+            "specs": [
+              "Automática",
+              "Brazo en J",
+              "Aguja mejorable"
+            ],
+            "d": "El escalón de arriba de la LP60X. También automática, con brazo en forma de J y una aguja que se puede mejorar más adelante. Alrededor de 250 dólares. Buena para quien quiere comodidad pero sabe que se va a clavar.",
+            "amazon": "Audio-Technica AT-LP70X"
           },
           {
-            "t": "Sony PS-LX3BT",
-            "d": "Automática, con Bluetooth para mandar el sonido a una bocina o audífonos inalámbricos. La revista What Hi-Fi? la eligió este año como su mejor opción económica para principiantes. Ideal si no quieres cables."
+            "marca": "Sony",
+            "modelo": "PS-LX3BT",
+            "imagen": "",
+            "etiqueta": "Sin cables",
+            "specs": [
+              "Automática",
+              "Bluetooth"
+            ],
+            "d": "Automática, con Bluetooth para mandar el sonido a una bocina o audífonos inalámbricos. La revista What Hi-Fi? la eligió este año como su mejor opción económica para principiantes. Ideal si no quieres cables.",
+            "amazon": "Sony PS-LX3BT"
           },
           {
-            "t": "U-Turn Orbit Basic",
-            "d": "Manual, minimalista y hecha en Estados Unidos. Muy fácil de ajustar y de mejorar con el tiempo. Ojo: la versión Basic no trae preamp, así que necesitas bocinas con entrada phono o un preamp aparte. Alrededor de 250 dólares."
+            "marca": "U-Turn",
+            "modelo": "Orbit Basic",
+            "imagen": "",
+            "precio": "~ $250",
+            "specs": [
+              "Manual",
+              "Hecha en EE. UU.",
+              "Sin preamp"
+            ],
+            "d": "Manual, minimalista y hecha en Estados Unidos. Muy fácil de ajustar y de mejorar con el tiempo. Ojo: la versión Basic no trae preamp, así que necesitas bocinas con entrada phono o un preamp aparte. Alrededor de 250 dólares.",
+            "amazon": "U-Turn Orbit Basic turntable"
           },
           {
-            "t": "Audio-Technica AT-LP120XUSB",
-            "d": "Nuestra favorita si te alcanza. De tracción directa, con tres velocidades (33, 45 y 78), control de pitch, preamp integrado que puedes apagar y salida USB para pasar tus discos a la computadora. Ronda los 350 a 400 dólares y te dura años."
+            "marca": "Audio-Technica",
+            "modelo": "AT-LP120XUSB",
+            "imagen": "",
+            "etiqueta": "Nuestra favorita",
+            "precio": "$350 – $400",
+            "specs": [
+              "Tracción directa",
+              "33 · 45 · 78",
+              "Preamp integrado",
+              "USB"
+            ],
+            "d": "Nuestra favorita si te alcanza. De tracción directa, con tres velocidades (33, 45 y 78), control de pitch, preamp integrado que puedes apagar y salida USB para pasar tus discos a la computadora. Ronda los 350 a 400 dólares y te dura años.",
+            "amazon": "Audio-Technica AT-LP120XUSB"
           }
         ]
       },
@@ -358,26 +405,71 @@
         "h2": "Las 5"
       },
       {
-        "items": [
+        "productos": [
           {
-            "t": "Fluance RT85",
-            "d": "La entrada más directa al sonido de nivel. De banda, con cápsula Ortofon 2M Blue ya instalada. Cuesta alrededor de 550 dólares y por ese precio es difícil encontrar mejor cápsula de fábrica."
+            "marca": "Fluance",
+            "modelo": "RT85",
+            "imagen": "",
+            "precio": "~ $550",
+            "specs": [
+              "Manual",
+              "Banda",
+              "Ortofon 2M Blue"
+            ],
+            "d": "La entrada más directa al sonido de nivel. De banda, con cápsula Ortofon 2M Blue ya instalada. Cuesta alrededor de 550 dólares y por ese precio es difícil encontrar mejor cápsula de fábrica.",
+            "amazon": "Fluance RT85"
           },
           {
-            "t": "Rega Planar 1",
-            "d": "Para muchos, la primera tornamesa seria por definición. Brazo RB110 ensamblado a mano en Inglaterra, cápsula Rega Carbon instalada y cero complicaciones. Alrededor de 600 dólares, y lleva años ganando premios en su rango."
+            "marca": "Rega",
+            "modelo": "Planar 1",
+            "imagen": "",
+            "etiqueta": "La compra más segura",
+            "precio": "~ $600",
+            "specs": [
+              "Brazo RB110",
+              "Cápsula Rega Carbon",
+              "Armada en Inglaterra"
+            ],
+            "d": "Para muchos, la primera tornamesa seria por definición. Brazo RB110 ensamblado a mano en Inglaterra, cápsula Rega Carbon instalada y cero complicaciones. Alrededor de 600 dólares, y lleva años ganando premios en su rango.",
+            "amazon": "Rega Planar 1"
           },
           {
-            "t": "Pro-Ject Debut Carbon EVO",
-            "d": "Brazo de fibra de carbono, tres velocidades y muchas opciones de color. Alrededor de 600 dólares. Su versión nueva, la Debut EVO 2, mejora el plato y la fuente de poder, y ronda entre 700 y 800 dólares."
+            "marca": "Pro-Ject",
+            "modelo": "Debut Carbon EVO",
+            "imagen": "",
+            "etiqueta": "Para tus 78",
+            "precio": "~ $600",
+            "specs": [
+              "Brazo de carbono",
+              "3 velocidades",
+              "Varios colores"
+            ],
+            "d": "Brazo de fibra de carbono, tres velocidades y muchas opciones de color. Alrededor de 600 dólares. Su versión nueva, la Debut EVO 2, mejora el plato y la fuente de poder, y ronda entre 700 y 800 dólares.",
+            "amazon": "Pro-Ject Debut Carbon EVO"
           },
           {
-            "t": "Audio-Technica AT-LP7X",
-            "d": "La tornamesa de banda más ambiciosa de Audio-Technica, alrededor de 1,000 dólares. Para quien confía en la marca y quiere dar el salto sin cambiar de casa."
+            "marca": "Audio-Technica",
+            "modelo": "AT-LP7X",
+            "imagen": "",
+            "precio": "~ $1,000",
+            "specs": [
+              "Manual",
+              "Banda"
+            ],
+            "d": "La tornamesa de banda más ambiciosa de Audio-Technica, alrededor de 1,000 dólares. Para quien confía en la marca y quiere dar el salto sin cambiar de casa.",
+            "amazon": "Audio-Technica AT-LP7X"
           },
           {
-            "t": "Rega Planar 3 RS Edition",
-            "d": "El techo de esta lista y para muchos críticos la mejor tornamesa que se puede comprar a ese precio: What Hi-Fi? la nombró su producto del año. Ronda los 1,800 dólares. Si vas a gastar una sola vez, esta es la que es."
+            "marca": "Rega",
+            "modelo": "Planar 3 RS",
+            "imagen": "",
+            "etiqueta": "Para toda la vida",
+            "precio": "~ $1,800",
+            "specs": [
+              "Producto del año What Hi-Fi?"
+            ],
+            "d": "El techo de esta lista y para muchos críticos la mejor tornamesa que se puede comprar a ese precio: What Hi-Fi? la nombró su producto del año. Ronda los 1,800 dólares. Si vas a gastar una sola vez, esta es la que es.",
+            "amazon": "Rega Planar 3 RS Edition"
           }
         ]
       },
@@ -423,26 +515,68 @@
         "h2": "Las 5"
       },
       {
-        "items": [
+        "productos": [
           {
-            "t": "Technics SL-1200MK7 / SL-1210MK7",
-            "d": "El estándar de los DJs desde hace décadas, en su versión moderna con motor de tracción directa sin núcleo. Alrededor de 1,300 dólares. Technics ya anunció su sucesora, la SL-1210MKX, que llega en enero de 2027 con un rango de pitch dedicado de ±4 %."
+            "marca": "Technics",
+            "modelo": "SL-1200MK7",
+            "imagen": "",
+            "etiqueta": "Para DJ",
+            "precio": "~ $1,300",
+            "specs": [
+              "Tracción directa",
+              "Motor sin núcleo",
+              "Sucesora en 2027"
+            ],
+            "d": "El estándar de los DJs desde hace décadas, en su versión moderna con motor de tracción directa sin núcleo. Alrededor de 1,300 dólares. Technics ya anunció su sucesora, la SL-1210MKX, que llega en enero de 2027 con un rango de pitch dedicado de ±4 %.",
+            "amazon": "Technics SL-1200MK7"
           },
           {
-            "t": "Technics SL-1500CS",
-            "d": "Nueva en 2026. Toma la base de la SL-1500C y le mete el sistema ΔΣ-Drive (Delta Sigma) de las Technics más caras, que controla el motor para casi eliminar vibraciones. Es la entrada al sonido de gama alta de Technics para escuchar en casa."
+            "marca": "Technics",
+            "modelo": "SL-1500CS",
+            "imagen": "",
+            "etiqueta": "Nueva en 2026",
+            "specs": [
+              "ΔΣ-Drive",
+              "Para escuchar en casa"
+            ],
+            "d": "Nueva en 2026. Toma la base de la SL-1500C y le mete el sistema ΔΣ-Drive (Delta Sigma) de las Technics más caras, que controla el motor para casi eliminar vibraciones. Es la entrada al sonido de gama alta de Technics para escuchar en casa.",
+            "amazon": "Technics SL-1500CS"
           },
           {
-            "t": "Technics SL-1200GR2",
-            "d": "Fue la primera Technics con ΔΣ-Drive, en 2023. Tiene el diseño clásico de la 1200 pero pensada para audiófilos. Ronda entre 2,200 y 2,500 dólares."
+            "marca": "Technics",
+            "modelo": "SL-1200GR2",
+            "imagen": "",
+            "etiqueta": "Nuestra favorita para casa",
+            "precio": "$2,200 – $2,500",
+            "specs": [
+              "ΔΣ-Drive",
+              "Diseño clásico 1200"
+            ],
+            "d": "Fue la primera Technics con ΔΣ-Drive, en 2023. Tiene el diseño clásico de la 1200 pero pensada para audiófilos. Ronda entre 2,200 y 2,500 dólares.",
+            "amazon": "Technics SL-1200GR2"
           },
           {
-            "t": "Technics SL-1300G",
-            "d": "Ganadora de premio What Hi-Fi? 2026 y de las más alabadas por la crítica en años recientes. Salió en 3,299 dólares y hoy Technics la lista más cara en su tienda de Estados Unidos. No trae cápsula ni preamp."
+            "marca": "Technics",
+            "modelo": "SL-1300G",
+            "imagen": "",
+            "precio": "desde $3,299",
+            "specs": [
+              "Premio What Hi-Fi? 2026",
+              "Sin cápsula ni preamp"
+            ],
+            "d": "Ganadora de premio What Hi-Fi? 2026 y de las más alabadas por la crítica en años recientes. Salió en 3,299 dólares y hoy Technics la lista más cara en su tienda de Estados Unidos. No trae cápsula ni preamp.",
+            "amazon": "Technics SL-1300G"
           },
           {
-            "t": "Rega Planar 6 RS Edition",
-            "d": "Anunciada en marzo de 2026, toma las mejoras de la Planar 3 RS y las lleva un nivel arriba. Para quien quiere el sonido Rega, ágil y con mucho ritmo, en su versión más seria."
+            "marca": "Rega",
+            "modelo": "Planar 6 RS",
+            "imagen": "",
+            "etiqueta": "Nueva en 2026",
+            "specs": [
+              "Mejoras de la Planar 3 RS, un nivel arriba"
+            ],
+            "d": "Anunciada en marzo de 2026, toma las mejoras de la Planar 3 RS y las lleva un nivel arriba. Para quien quiere el sonido Rega, ágil y con mucho ritmo, en su versión más seria.",
+            "amazon": "Rega Planar 6 RS"
           }
         ]
       },
@@ -498,26 +632,72 @@
         "h2": "Las 5"
       },
       {
-        "items": [
+        "productos": [
           {
-            "t": "Edifier R1280T / R1280DB",
-            "d": "Las económicas que todo mundo recomienda, y con razón. Gabinete de madera, buen sonido para su precio y dos entradas RCA. La R1280DB agrega Bluetooth y entradas digitales. No traen entrada phono."
+            "marca": "Edifier",
+            "modelo": "R1280DB",
+            "imagen": "",
+            "etiqueta": "La económica",
+            "specs": [
+              "Gabinete de madera",
+              "2 entradas RCA",
+              "Bluetooth (DB)",
+              "Sin phono"
+            ],
+            "d": "Las económicas que todo mundo recomienda, y con razón. Gabinete de madera, buen sonido para su precio y dos entradas RCA. La R1280DB agrega Bluetooth y entradas digitales. No traen entrada phono.",
+            "amazon": "Edifier R1280DB"
           },
           {
-            "t": "Kanto YU4",
-            "d": "Renovadas en 2026, en cinco colores. Traen entrada para tornamesa, así que sirven aunque tu tornamesa no tenga preamp. El par amplificado ronda los 450 dólares."
+            "marca": "Kanto",
+            "modelo": "YU4",
+            "imagen": "",
+            "etiqueta": "Sin preamp extra",
+            "precio": "~ $450",
+            "specs": [
+              "Entrada phono",
+              "5 colores"
+            ],
+            "d": "Renovadas en 2026, en cinco colores. Traen entrada para tornamesa, así que sirven aunque tu tornamesa no tenga preamp. El par amplificado ronda los 450 dólares.",
+            "amazon": "Kanto YU4 powered speakers"
           },
           {
-            "t": "Klipsch R-51PM",
-            "d": "Preamp phono que se puede activar o apagar, tornillo de tierra y Bluetooth. El sonido de Klipsch es vivo y con mucha presencia, ideal para rock."
+            "marca": "Klipsch",
+            "modelo": "R-51PM",
+            "imagen": "",
+            "etiqueta": "Para rock",
+            "specs": [
+              "Preamp phono",
+              "Tornillo de tierra",
+              "Bluetooth"
+            ],
+            "d": "Preamp phono que se puede activar o apagar, tornillo de tierra y Bluetooth. El sonido de Klipsch es vivo y con mucha presencia, ideal para rock.",
+            "amazon": "Klipsch R-51PM"
           },
           {
-            "t": "Audioengine A5+",
-            "d": "Un clásico del escritorio y de cuartos medianos: sonido limpio y con buen cuerpo. No traen entrada phono, así que necesitas una tornamesa con preamp. La versión inalámbrica ronda los 600 dólares."
+            "marca": "Audioengine",
+            "modelo": "A5+",
+            "imagen": "",
+            "precio": "~ $600",
+            "specs": [
+              "Sin phono",
+              "Cuartos medianos",
+              "Versión inalámbrica"
+            ],
+            "d": "Un clásico del escritorio y de cuartos medianos: sonido limpio y con buen cuerpo. No traen entrada phono, así que necesitas una tornamesa con preamp. La versión inalámbrica ronda los 600 dólares.",
+            "amazon": "Audioengine A5+ Wireless"
           },
           {
-            "t": "Klipsch The Fives",
-            "d": "Entrada phono, HDMI para la tele y un sonido grande con look retro. La versión original ronda los 700 a 800 dólares. En 2026 salió The Fives II, más completa, en unos 1,400 dólares."
+            "marca": "Klipsch",
+            "modelo": "The Fives",
+            "imagen": "",
+            "precio": "$700 – $800",
+            "specs": [
+              "Entrada phono",
+              "HDMI",
+              "Look retro"
+            ],
+            "d": "Entrada phono, HDMI para la tele y un sonido grande con look retro. La versión original ronda los 700 a 800 dólares. En 2026 salió The Fives II, más completa, en unos 1,400 dólares.",
+            "amazon": "Klipsch The Fives"
           }
         ]
       },

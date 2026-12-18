@@ -58,7 +58,7 @@ module.exports = function crearSeo({ raiz, obtenerFicha, tokenListo }) {
   const tx = (lang, es, en) => (lang === "en" ? en : es);
   const fechaISO = iso => /^\d{4}-\d{2}-\d{2}$/.test(iso || "") ? `${iso}T12:00:00-08:00` : iso;
   const ld = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
-  const palabrasDe = bloques => (bloques || []).map(b => b.p || b.h2 || b.cita || (b.lista || []).join(" ") || (b.items || []).map(i => `${i.t} ${i.d}`).join(" ")).join(" ").split(/\s+/).filter(Boolean).length;
+  const palabrasDe = bloques => (bloques || []).map(b => b.p || b.h2 || b.cita || (b.lista || []).join(" ") || (b.items || []).map(i => `${i.t} ${i.d}`).join(" ") || (b.productos || []).map(p => `${p.marca} ${p.modelo} ${p.d}`).join(" ")).join(" ").split(/\s+/).filter(Boolean).length;
 
   /* ---------- imágenes responsivas ---------- */
   function srcsetDe(src) {
@@ -90,7 +90,25 @@ module.exports = function crearSeo({ raiz, obtenerFicha, tokenListo }) {
   }
 
   /* ---------- plantillas (iguales a las del navegador, en js/core.js) ---------- */
-  const cuerpo = bloques => (bloques || []).map(b =>
+  /* tarjeta de producto (guías de tornamesas y bocinas). Si no hay foto, va el modelo en grande sobre un disco. */
+  const linkAmazonProducto = q => `https://www.amazon.com/s?k=${encodeURIComponent(q)}&tag=jovannygarc08-20`;
+  const productos = (lista, lang) => `<div class="productos">${lista.map((p, i) => `
+    <article class="prod">
+      <div class="prod-media${p.imagen ? "" : " prod-media-ph"}">
+        ${p.imagen ? img(p.imagen, `${p.marca} ${p.modelo}`, { sizes: "(max-width: 700px) 92vw, 320px" }) : `<div class="prod-ph" aria-hidden="true"><span class="prod-ph-disc"></span><b>${esc(p.modelo)}</b><i>${esc(p.marca)}</i></div>`}
+        <span class="prod-n" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
+      </div>
+      <div class="prod-body">
+        ${p.etiqueta ? `<span class="prod-tag">${esc(p.etiqueta)}</span>` : ""}
+        <h3 class="prod-name"><small>${esc(p.marca)}</small>${esc(p.modelo)}</h3>
+        ${p.precio ? `<p class="prod-price"><span>${tx(lang, "Precio aprox.", "Approx. price")}</span> ${esc(p.precio)}</p>` : ""}
+        ${(p.specs || []).length ? `<ul class="prod-specs">${p.specs.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
+        <p class="prod-d">${esc(p.d)}</p>
+        ${p.amazon ? `<a class="btn-primary prod-buy" href="${esc(linkAmazonProducto(p.amazon))}" target="_blank" rel="sponsored noopener">${tx(lang, "Ver precio en Amazon", "Check price on Amazon")} →</a>` : ""}
+      </div>
+    </article>`).join("")}</div>`;
+  const cuerpo = (bloques, lang = "es") => (bloques || []).map(b =>
+    b.productos ? productos(b.productos, lang) :
     b.h2 ? `<h2>${esc(b.h2)}</h2>` :
     b.lista ? `<ol>${b.lista.map(i => `<li>${esc(i)}</li>`).join("")}</ol>` :
     b.items ? `<ol class="picks">${b.items.map(i => `<li><strong>${esc(i.t)}</strong><span>${esc(i.d)}</span></li>`).join("")}</ol>` :
@@ -147,7 +165,7 @@ module.exports = function crearSeo({ raiz, obtenerFicha, tokenListo }) {
           <blockquote class="pull">“${esc(r.cita)}”</blockquote>
           <div class="ficha" id="ficha"></div>
         </aside>
-        <div class="prose">${cuerpo(r.cuerpo)}</div>
+        <div class="prose">${cuerpo(r.cuerpo, lang)}</div>
       </div>
     </article>
 
@@ -173,7 +191,7 @@ module.exports = function crearSeo({ raiz, obtenerFicha, tokenListo }) {
       </div>
       <div class="wrap article-body">
         <p class="article-lede">${esc(n.extracto)}</p>
-        <div class="prose">${cuerpo(n.cuerpo)}</div>
+        <div class="prose">${cuerpo(n.cuerpo, lang)}</div>
       </div>
     </article>
     <section class="wrap more-section" aria-labelledby="sigue-leyendo">
@@ -431,20 +449,22 @@ module.exports = function crearSeo({ raiz, obtenerFicha, tokenListo }) {
       `<script>window.VT_IMG=${JSON.stringify(imagenes()).replace(/</g, "\\u003c")}</script>`
     ].filter(Boolean).join("\n");
 
+    /* ojo: siempre con función, no con texto. En un texto de reemplazo, "$250" o "$1,400"
+       se leen como grupos ($2, $1) y rompen la página. */
     let out = html
-      .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(m.titulo)}</title>`)
-      .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(m.desc)}">`)
+      .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(m.titulo)}</title>`)
+      .replace(/<meta name="description"[^>]*>/, () => `<meta name="description" content="${esc(m.desc)}">`)
       .replace(/<link rel="icon" href="data:[^>]*>\n?/, "")
-      .replace("</head>", head + "\n</head>");
+      .replace("</head>", () => head + "\n</head>");
 
     /* "Saltar al contenido" + el <main> enfocable */
     const idMain = (out.match(/<main\b[^>]*\sid="([^"]+)"/) || [])[1];
     if (idMain) out = out.replace(/<main\b/, `<main tabindex="-1"`);
     else out = out.replace(/<main\b/, `<main id="principal" tabindex="-1"`);
-    out = out.replace(/<body([^>]*)>/, `<body$1>\n<a class="skip-link" href="#${idMain || "principal"}">${tx(lang, "Saltar al contenido", "Skip to content")}</a>`);
+    out = out.replace(/<body([^>]*)>/, (t, attrs) => `<body${attrs}>\n<a class="skip-link" href="#${idMain || "principal"}">${tx(lang, "Saltar al contenido", "Skip to content")}</a>`);
 
     /* contenido ya escrito para reseñas y notas */
-    if (m.contenido) out = out.replace(/(<main\b[^>]*>)[\s\S]*?(<\/main>)/, `$1${m.contenido}$2`);
+    if (m.contenido) out = out.replace(/(<main\b[^>]*>)[\s\S]*?(<\/main>)/, (t, abre, cierra) => abre + m.contenido + cierra);
 
     out = mejorarImagenes(out);
     return { html: out, status: m.status || status };
