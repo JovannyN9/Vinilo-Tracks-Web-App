@@ -6,8 +6,8 @@
    compartir o regresar con el botón de atrás.
 
    IDIOMA: todos los textos de esta herramienta están en el objeto T.
-   - La primera vez se usa el idioma del celular (español → ES, otro → EN).
-   - El switch ES / EN lo cambia y se recuerda en este navegador.
+   - El idioma lo pone la página: /identificar en español, /en/identificar en inglés.
+   - El switch ES / EN lleva a la otra versión (y se recuerda, igual que el del header).
    - Para agregar o corregir un texto, cámbialo en T.es y en T.en.
    ========================================================= */
 (function () {
@@ -222,13 +222,7 @@
   };
 
   /* ---------- idioma activo ---------- */
-  const LKEY = "vt-lang-identificador";
-  const idiomaInicial = () => {
-    try { const g = localStorage.getItem(LKEY); if (g === "es" || g === "en") return g; } catch {}
-    if (/bot|crawl|spider|slurp|lighthouse|google|bing/i.test(navigator.userAgent)) return "es"; // Google siempre ve la versión en español
-    return /^es\b/i.test(navigator.language || "es") ? "es" : "en";
-  };
-  let lang = idiomaInicial();
+  let lang = VT.lang;
   const TITULO_ES = document.title; // el título que puso el servidor (pensado para Google)
   const L = () => T[lang];
   const locale = () => (lang === "es" ? "es-MX" : "en-US");
@@ -241,7 +235,7 @@
   /* textos fijos del HTML (data-i18n="clave") */
   function traducirPagina() {
     document.documentElement.lang = lang;
-    document.title = lang === "es" ? TITULO_ES : L().docTitulo;
+    document.title = TITULO_ES; // el servidor ya lo puso en el idioma de la página
     document.querySelectorAll("[data-i18n]").forEach(el => {
       const v = L()[el.dataset.i18n];
       if (typeof v === "string") el.textContent = v;
@@ -252,14 +246,7 @@
   }
 
   document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
-    if (b.dataset.lang === lang) return;
-    lang = b.dataset.lang;
-    try { localStorage.setItem(LKEY, lang); } catch {}
-    traducirPagina();
-    // vuelve a pintar lo que esté en pantalla, ya en el otro idioma
-    if (ultimoReporte) pintarReporte(ultimoReporte, false);
-    else if (ultimaBusqueda) pintarBusqueda(ultimaBusqueda);
-    else if (!new URLSearchParams(location.search).toString()) vistaInicial();
+    if (b.dataset.lang !== lang) VT.cambiarIdioma(b.dataset.lang); // misma búsqueda, en la otra versión
   }));
 
   /* ---------- tipo de código ---------- */

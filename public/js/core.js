@@ -5,18 +5,78 @@
 (function () {
   const VT = (window.VT = {});
 
+  /* =======================================================
+     IDIOMA
+     El servidor manda <html lang="en"> en las páginas /en.
+     VT.t("texto en español", "English text") escoge según la página.
+     ======================================================= */
+  VT.lang = document.documentElement.lang === "en" ? "en" : "es";
+  VT.t = (es, en) => (VT.lang === "en" ? en : es);
+  VT.locale = VT.lang === "en" ? "en-US" : "es-MX";
+  const esRutaEn = p => p === "/en" || p.startsWith("/en/");
+  const NO_TRADUCIR = /^\/(en(\/|$|[?#])|img\/|js\/|css\/|api\/|contenido\/|video\/|favicon|site\.webmanifest|feed|sitemap|robots)/;
+  /* "/resenas" → "/en/resenas" cuando la página está en inglés */
+  VT.url = href => {
+    if (VT.lang !== "en" || !href || href[0] !== "/" || href.startsWith("//") || NO_TRADUCIR.test(href)) return href;
+    if (href === "/") return "/en";
+    return "/en" + (href[1] === "#" || href[1] === "?" ? href.slice(1) : href);
+  };
+  /* la misma página en el otro idioma */
+  VT.urlEnIdioma = lang => {
+    const p = location.pathname;
+    const base = esRutaEn(p) ? p.slice(3) || "/" : p;
+    const destino = lang === "en" ? (base === "/" ? "/en" : "/en" + base) : base;
+    return destino + location.search + location.hash;
+  };
+  /* el botón ES / EN guarda la elección por un año (el servidor la lee en la cookie vt_lang) */
+  VT.cambiarIdioma = lang => {
+    document.cookie = `vt_lang=${lang}; path=/; max-age=31536000; SameSite=Lax`;
+    location.href = VT.urlEnIdioma(lang);
+  };
+  /* en inglés, los links internos que pinta el JavaScript también van a /en */
+  if (VT.lang === "en") {
+    const arreglar = raiz => raiz.querySelectorAll?.('a[href^="/"]:not([data-idioma])').forEach(a => {
+      const h = a.getAttribute("href"), n = VT.url(h);
+      if (n !== h) a.setAttribute("href", n);
+    });
+    const vigilar = () => {
+      arreglar(document);
+      new MutationObserver(cs => cs.forEach(c => c.addedNodes.forEach(n => n.nodeType === 1 && (n.matches?.('a[href^="/"]') ? arreglar(n.parentElement || n) : arreglar(n)))))
+        .observe(document.body, { childList: true, subtree: true });
+    };
+    document.body ? vigilar() : document.addEventListener("DOMContentLoaded", vigilar);
+  }
+
+  /* =======================================================
+     AMAZON (afiliados de Amazon US)
+     Solo se muestra a quien está en Estados Unidos (por la zona horaria
+     del dispositivo): desde otro país, amazon.com no paga comisión.
+     Para cambiar el tag, cámbialo aquí.
+     ======================================================= */
+  VT.AMAZON_TAG = "jovannygarc08-20";
+  VT.enEEUU = (() => {
+    try { return /^(America\/(Los_Angeles|New_York|Chicago|Denver|Phoenix|Anchorage|Detroit|Boise|Juneau|Sitka|Nome|Yakutat|Adak|Menominee|Metlakatla|Indiana|Kentucky|North_Dakota)|Pacific\/Honolulu|US\/)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || ""); }
+    catch { return false; }
+  })();
+  /* búsqueda en la sección de música (CDs y vinilos) con nuestro tag */
+  VT.linkAmazon = (artista, titulo) =>
+    `https://www.amazon.com/s?k=${encodeURIComponent(`${artista} ${titulo} vinyl`.trim())}&i=popular&tag=${VT.AMAZON_TAG}`;
+  VT.botonAmazon = (artista, titulo, clase = "pill") => !VT.enEEUU ? "" :
+    `<a class="${clase} btn-amazon" href="${VT.esc(VT.linkAmazon(artista, titulo))}" target="_blank" rel="sponsored noopener">${VT.t("Comprar en Amazon", "Buy on Amazon")}</a>`;
+
   /* ---- texto seguro para meter en HTML ---- */
   VT.esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  /* ---- fechas en español: "28 oct 2026" ---- */
+  /* ---- fechas: "28 oct 2026" / "Oct 28, 2026" ---- */
   VT.fecha = iso => {
-    try { return new Date(iso + "T12:00:00").toLocaleDateString("es-MX", { day: "numeric", month: "short", year: "numeric" }).replace(".", ""); }
+    try { return new Date(iso + "T12:00:00").toLocaleDateString(VT.locale, { day: "numeric", month: "short", year: "numeric" }).replace(".", ""); }
     catch { return iso; }
   };
 
   /* ---- fetch que entiende nuestros errores ---- */
+  const cabeceraIdioma = () => (VT.lang === "en" ? { "X-Idioma": "en" } : {});
   VT.json = async url => {
-    const r = await fetch(url);
+    const r = await fetch(url, { headers: url.startsWith("/api/") ? cabeceraIdioma() : {} });
     let data = {};
     try { data = await r.json(); } catch {}
     if (!r.ok) throw new Error(data.error || `Error ${r.status}`);
@@ -24,15 +84,23 @@
   };
 
   /* ---- contenido editorial (reseñas y noticias) ---- */
+  /* en inglés se encima public/contenido/en/ (misma slug). Lo que no esté traducido sale en español. */
   let _res, _not;
-  VT.resenas = () => (_res ||= VT.json("/contenido/resenas.json").then(l => l.sort((a, b) => b.fecha.localeCompare(a.fecha))));
-  VT.noticias = () => (_not ||= VT.json("/contenido/noticias.json").then(l => l.sort((a, b) => b.fecha.localeCompare(a.fecha))));
+  async function cargar(archivo) {
+    const es = await VT.json(`/contenido/${archivo}`);
+    if (VT.lang !== "en") return es;
+    const en = new Map((await VT.json(`/contenido/en/${archivo}`).catch(() => [])).map(x => [x.slug, x]));
+    return es.map(x => (en.has(x.slug) ? { ...x, ...en.get(x.slug) } : x));
+  }
+  const porFecha = l => l.sort((a, b) => b.fecha.localeCompare(a.fecha));
+  VT.resenas = () => (_res ||= cargar("resenas.json").then(porFecha));
+  VT.noticias = () => (_not ||= cargar("noticias.json").then(porFecha));
 
   /* ---- POST / DELETE a nuestro servidor ---- */
   VT.api = async (method, url, body) => {
     const r = await fetch(url, {
       method,
-      headers: body ? { "Content-Type": "application/json" } : {},
+      headers: { ...(body ? { "Content-Type": "application/json" } : {}), ...cabeceraIdioma() },
       body: body ? JSON.stringify(body) : undefined,
       credentials: "same-origin"
     });
@@ -69,7 +137,7 @@
       this.usuario = null;
       guardarLocal([]);           // en una compu compartida, no dejamos la lista de otra persona
       this._avisar();
-      VT.toast("Cerraste sesión");
+      VT.toast(VT.t("Cerraste sesión", "You signed out"));
     },
     async _conSesion(usuario, recienEntro) {
       this.usuario = usuario;
@@ -93,7 +161,7 @@
     oyentes.forEach(fn => fn(lista));
   }
   const enNube = () => !!VT.cuenta.usuario;
-  const errorNube = () => VT.toast("No se pudo guardar en tu cuenta. Revisa tu conexión.");
+  const errorNube = () => VT.toast(VT.t("No se pudo guardar en tu cuenta. Revisa tu conexión.", "Couldn't save to your account. Check your connection."));
 
   /* al entrar: sube lo que había en el navegador y baja lo que hay en la nube */
   async function sincronizar(recienEntro) {
@@ -102,7 +170,7 @@
       if (recienEntro && locales.length) await VT.api("POST", "/api/wishlist", { discos: locales });
       const { discos } = await VT.json("/api/wishlist");
       guardarLocal(discos);
-      if (recienEntro && locales.length) VT.toast(`Pasamos ${locales.length} ${locales.length === 1 ? "disco" : "discos"} a tu cuenta`);
+      if (recienEntro && locales.length) VT.toast(VT.t(`Pasamos ${locales.length} ${locales.length === 1 ? "disco" : "discos"} a tu cuenta`, `Moved ${locales.length} ${locales.length === 1 ? "record" : "records"} to your account`));
     } catch (e) {
       console.warn("No se pudo sincronizar la wishlist:", e.message);
     }
@@ -115,13 +183,13 @@
       if (this.tiene(disco.id)) return;
       const nuevo = { ...disco, guardado: Date.now() };
       guardarLocal([nuevo, ...leer()]);
-      VT.toast(`Guardado en tu wishlist: ${disco.titulo}`, { accion: "Ver", href: "/wishlist" });
+      VT.toast(VT.t(`Guardado en tu wishlist: ${disco.titulo}`, `Saved to your wishlist: ${disco.titulo}`), { accion: VT.t("Ver", "View"), href: VT.url("/wishlist") });
       if (enNube()) VT.api("POST", "/api/wishlist", nuevo).catch(errorNube);
     },
     quitar(id) {
       const d = leer().find(x => String(x.id) === String(id));
       guardarLocal(leer().filter(x => String(x.id) !== String(id)));
-      if (d) VT.toast(`Quitado de tu wishlist`, { accion: "Deshacer", fn: () => VT.wishlist.agregar(d) });
+      if (d) VT.toast(VT.t("Quitado de tu wishlist", "Removed from your wishlist"), { accion: VT.t("Deshacer", "Undo"), fn: () => VT.wishlist.agregar(d) });
       if (enNube()) VT.api("DELETE", `/api/wishlist/${encodeURIComponent(id)}`).catch(errorNube);
     },
     alternar(disco) { this.tiene(disco.id) ? this.quitar(disco.id) : this.agregar(disco); },
@@ -158,8 +226,8 @@
       const on = VT.wishlist.tiene(id);
       b.setAttribute("aria-pressed", on);
       const label = b.querySelector(".save-label");
-      if (label) label.textContent = on ? (b.dataset.on || "En tu wishlist") : (b.dataset.off || "Guardar en wishlist");
-      b.setAttribute("aria-label", on ? "Quitar de tu wishlist" : "Guardar en tu wishlist");
+      if (label) label.textContent = on ? (b.dataset.on || VT.t("En tu wishlist", "On your wishlist")) : (b.dataset.off || VT.t("Guardar en wishlist", "Save to wishlist"));
+      b.setAttribute("aria-label", on ? VT.t("Quitar de tu wishlist", "Remove from your wishlist") : VT.t("Guardar en tu wishlist", "Save to your wishlist"));
     });
   }
   VT.pintarBotones = pintarBotones;
@@ -196,11 +264,11 @@
   VT.tarjetaResena = r => `
     <article class="card">
       <a class="card-link" href="/resenas/${r.slug}">
-        <div class="cover">${VT.img(r.portada, `Portada del disco ${r.titulo} de ${r.artista}`, { sizes: SIZES_TARJETA })}<span class="score"><span class="sr-only">Calificación: </span>${r.calificacion.toFixed(1)}<span class="sr-only"> de 10</span></span></div>
+        <div class="cover">${VT.img(r.portada, VT.t(`Portada del disco ${r.titulo} de ${r.artista}`, `Album cover of ${r.titulo} by ${r.artista}`), { sizes: SIZES_TARJETA })}<span class="score"><span class="sr-only">${VT.t("Calificación: ", "Score: ")}</span>${r.calificacion.toFixed(1)}<span class="sr-only">${VT.t(" de 10", " out of 10")}</span></span></div>
         <span class="meta">${r.anio} · ${VT.esc(r.pais)} · ${VT.esc(r.estilo)}</span>
         <h3>${VT.esc(r.artista)} — ${VT.esc(r.titulo)}</h3>
         <p>${VT.esc(r.extracto)}</p>
-        <span class="read" aria-hidden="true">Leer reseña →</span>
+        <span class="read" aria-hidden="true">${VT.t("Leer reseña →", "Read review →")}</span>
       </a>
     </article>`;
 
@@ -212,7 +280,7 @@
           <span class="meta">${VT.esc(n.categoria)} · <time datetime="${VT.esc(n.fecha)}">${VT.fecha(n.fecha)}</time></span>
           <h3>${VT.esc(n.titulo)}</h3>
           <p>${VT.esc(n.extracto)}</p>
-          <span class="read" aria-hidden="true">Leer nota →</span>
+          <span class="read" aria-hidden="true">${VT.t("Leer nota →", "Read story →")}</span>
         </div>
       </a>
     </article>`;
@@ -232,11 +300,11 @@
     const etiquetas = [...new Set([...(d.generos || []), ...(d.estilos || [])])].slice(0, 2).join(" / ");
     return `<div class="rel">
       <a href="/vinilo/${d.id}">
-        <div class="art" style="${a.estilo}"><b>${VT.esc(a.ini)}</b>${d.portada ? `<img src="${VT.esc(d.portada)}" alt="Portada de ${VT.esc(d.titulo)}" loading="lazy">` : ""}</div>
+        <div class="art" style="${a.estilo}"><b>${VT.esc(a.ini)}</b>${d.portada ? `<img src="${VT.esc(d.portada)}" alt="${VT.t("Portada de", "Cover of")} ${VT.esc(d.titulo)}" loading="lazy">` : ""}</div>
         <strong>${VT.esc(d.titulo)}</strong>
         <span>${VT.esc(d.artista)}<br>${d.anio || "—"}${d.pais ? " · " + VT.esc(d.pais) : ""}${etiquetas ? " · " + VT.esc(etiquetas) : ""}</span>
       </a>
-      <button class="save" type="button" data-save='${VT.esc(JSON.stringify(guardar))}' aria-pressed="false" aria-label="Guardar en tu wishlist">${icoSave}</button>
+      <button class="save" type="button" data-save='${VT.esc(JSON.stringify(guardar))}' aria-pressed="false" aria-label="${VT.t("Guardar en tu wishlist", "Save to your wishlist")}">${icoSave}</button>
     </div>`;
   };
 

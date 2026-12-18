@@ -69,6 +69,10 @@ nav a:hover, nav a[aria-current] { color: var(--lime); }
 .bar-actions { display: flex; align-items: center; gap: 10px; }
 .btn-search { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--neon); color: var(--neon); background: none; border-radius: 99px; padding: 8px 16px; font-family: var(--f-mono); font-size: 13px; cursor: pointer; text-decoration: none; }
 .btn-search:hover { background: var(--neon); color: var(--ink); }
+/* ES / EN: en compu va como botón; en celular, dentro del menú */
+.lang-btn { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--bone); font-family: var(--f-mono); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-decoration: none; transition: border-color .2s, color .2s; }
+.lang-btn:hover { border-color: var(--neon); color: var(--neon); }
+.lang-menu { display: none; }
 .wl-btn { position: relative; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--bone); cursor: pointer; transition: border-color .2s, color .2s; }
 .wl-btn:hover { border-color: var(--neon); color: var(--neon); }
 .wl-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
@@ -87,6 +91,9 @@ nav a:hover, nav a[aria-current] { color: var(--lime); }
   .menu-open nav { transform: none; opacity: 1; pointer-events: auto; visibility: visible; transition: transform .3s, opacity .3s, visibility 0s; }
   nav ul { flex-direction: column; gap: 0; }
   nav a { display: block; padding: 14px 0; font-size: 16px; border-bottom: 1px solid var(--line); }
+  .lang-btn { display: none; }
+  .lang-menu { display: block; }
+  .lang-menu a { color: var(--lime); }
 }
 @media (max-width: 420px) { .logo { gap: 8px; } .logo span { font-size: 16px; letter-spacing: .04em; } .logo svg { width: 30px; height: 30px; } .wl-btn, .menu-btn, .btn-login, .avatar, .btn-search { width: 38px !important; height: 38px !important; } }
 @media (max-width: 350px) { .logo span { display: none; } }
@@ -472,6 +479,7 @@ select { background: var(--ink); color: var(--bone); border: 1px solid var(--lin
 .fcols a { text-decoration: none; color: var(--soft); }
 .fcols a:hover { color: var(--lime); }
 .fabout { margin: 0; color: var(--soft); max-width: 36ch; }
+.afiliado { margin: 40px 0 0; max-width: 70ch; font-size: 12px; line-height: 1.6; color: var(--mute); }
 .legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 56px; color: var(--mute); }
 
 /* =========================================================

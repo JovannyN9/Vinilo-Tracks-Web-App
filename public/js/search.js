@@ -6,7 +6,7 @@
 (function () {
   const $q = document.getElementById("q");
   if (!$q) return;
-  const { esc, json, tarjetaVinilo, pintarBotones } = window.VT;
+  const { esc, json, tarjetaVinilo, pintarBotones, t } = window.VT;
   const $country = document.getElementById("country");
   const $sort = document.getElementById("sort");
   const $results = document.getElementById("results");
@@ -28,10 +28,10 @@
   function pintar() {
     $results.innerHTML = todos.length
       ? todos.slice(0, visibles).map(tarjetaVinilo).join("")
-      : `<p class="empty">No encontramos ese disco en el archivo curado. Prueba con otro artista o quita filtros.</p>`;
+      : `<p class="empty">${t("No encontramos ese disco en el archivo curado. Prueba con otro artista o quita filtros.", "We couldn't find that record in the curated archive. Try another artist or remove some filters.")}</p>`;
     const faltan = todos.length - visibles;
     $mas.hidden = faltan <= 0;
-    $verMas.textContent = `Ver ${Math.min(faltan, porPagina())} más · quedan ${faltan}`;
+    $verMas.textContent = t(`Ver ${Math.min(faltan, porPagina())} más · quedan ${faltan}`, `Show ${Math.min(faltan, porPagina())} more · ${faltan} left`);
     pintarBotones();
   }
   $verMas.addEventListener("click", () => {
@@ -47,19 +47,19 @@
     const id = ++ultima;
     const params = new URLSearchParams({ q: $q.value.trim(), genre: genero, country: $country.value, sort: $sort.value });
     $results.classList.add("loading");
-    $count.textContent = "Buscando en el archivo…";
+    $count.textContent = t("Buscando en el archivo…", "Searching the archive…");
     try {
       const data = await json("/api/search?" + params);
       if (id !== ultima) return; // ya hay una búsqueda más nueva
       todos = data.results;
       visibles = Math.min(todos.length, porPagina());
-      $count.textContent = `${todos.length} ${todos.length === 1 ? "disco" : "discos"} en vinilo`;
+      $count.textContent = t(`${todos.length} ${todos.length === 1 ? "disco" : "discos"} en vinilo`, `${todos.length} ${todos.length === 1 ? "record" : "records"} on vinyl`);
       pintar();
     } catch (err) {
       if (id !== ultima) return;
       $count.textContent = "";
       $mas.hidden = true;
-      $results.innerHTML = `<p class="empty">No pudimos cargar resultados: ${esc(err.message)}. Revisa que el servidor esté corriendo con <code>npm run dev</code>.</p>`;
+      $results.innerHTML = `<p class="empty">${t("No pudimos cargar resultados", "We couldn't load results")}: ${esc(err.message)}.</p>`;
     } finally {
       if (id === ultima) $results.classList.remove("loading");
     }
